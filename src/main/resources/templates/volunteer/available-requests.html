@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Danh sách việc cần hỗ trợ | Love Connection</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" th:href="@{/css/global.css}">
+</head>
+<body>
+
+<div class="d-flex" id="wrapper">
+    <div id="sidebar-wrapper">
+        <div th:replace="~{volunteer/fragments/sidebar :: sidebar(activePage='available')}"></div>
+    </div>
+
+    <div id="page-content-wrapper">
+        <nav th:replace="~{fragments/header :: header}"></nav>
+
+        <div class="container-fluid d-flex flex-column" style="min-height: 85vh;">
+            
+            <div class="row align-items-center mb-4 mt-2">
+                <div class="col-md-4">
+                    <h4 class="fw-bold text-dark mb-0">Việc Cần Hỗ Trợ</h4>
+                </div>
+                
+                <div class="col-md-8">
+                    <form th:action="@{/volunteer/available-requests}" method="get" class="d-flex gap-2 justify-content-md-end">
+                        
+                        <div class="input-group" style="max-width: 300px;">
+                            <span class="input-group-text bg-white text-secondary border-end-0">
+                                <i class="fas fa-search"></i>
+                            </span>
+                            <input type="text" name="keyword" class="form-control border-start-0 ps-0" 
+                                   placeholder="Tìm theo tiêu đề, địa chỉ..." 
+                                   th:value="${keyword}">
+                        </div>
+
+                        <select name="sort" class="form-select shadow-sm" style="width: 160px;" onchange="this.form.submit()">
+                            <option value="newest" th:selected="${currentSort == 'newest'}">Mới nhất</option>
+                            <option value="oldest" th:selected="${currentSort == 'oldest'}">Cũ nhất</option>
+                        </select>
+                        
+                        <button type="submit" class="btn btn-custom-primary px-3">Tìm</button>
+                        
+                        <a th:if="${keyword != null and keyword != ''}" th:href="@{/volunteer/available-requests}" 
+                           class="btn btn-light border" title="Xóa lọc">
+                           <i class="fas fa-times"></i>
+                        </a>
+                    </form>
+                </div>
+            </div>
+
+            <div class="row g-4 flex-grow-1">
+                
+                <div th:if="${listRequests.empty}" class="col-12 text-center py-5">
+                    <img src="https://cdn-icons-png.flaticon.com/512/7486/7486744.png" width="120" class="mb-3 opacity-50">
+                    <p class="text-muted">Hiện chưa có yêu cầu hỗ trợ nào mới.</p>
+                </div>
+
+                <div th:each="req : ${listRequests}" class="col-md-6 col-lg-4">
+                    <div class="card card-box h-100 border-0 shadow-sm hover-shadow transition-all">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between mb-3">
+                                <span class="badge bg-light text-secondary rounded-pill fw-normal border">
+                                    <i class="far fa-clock me-1"></i> 
+                                    <span th:text="${#temporals.format(req.createdAt, 'dd/MM/yyyy HH:mm')}"></span>
+                                </span>
+                                <span class="badge badge-soft-warning d-flex align-items-center gap-1">
+                                    <i class="fas fa-star me-1"></i>Mới
+                                </span>
+                            </div>
+
+                            <h5 class="card-title fw-bold text-dark mb-2" th:text="${req.title}">
+                                Tiêu đề công việc
+                            </h5>
+                            
+                            <p class="card-text text-muted small mb-3">
+                                <span th:text="${#strings.abbreviate(req.description, 100)}">Mô tả công việc...</span>
+                            </p>
+
+                            <hr class="my-3 opacity-25">
+
+                            <div class="d-flex align-items-center mb-3">
+                                <div class="avatar-initial rounded-circle bg-light text-secondary d-flex align-items-center justify-content-center me-2" 
+                                     style="width: 36px; height: 36px;">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                                <div>
+                                    <h6 class="mb-0 small fw-bold text-dark" th:text="${req.beneficiary.fullName}">Tên người dân</h6>
+                                    <small class="text-muted" style="font-size: 0.75rem;">Người cần hỗ trợ</small>
+                                </div>
+                            </div>
+
+                            <div class="small text-secondary mb-3">
+                                <i class="fas fa-map-marker-alt text-danger me-2"></i>
+                                <span th:text="${req.beneficiary.address}">Địa chỉ...</span>
+                            </div>
+                            
+                            <a th:href="@{'/volunteer/request-detail/' + ${req.requestId}}" 
+                                class="btn btn-custom-primary w-100 fw-semibold">
+                                Xem chi tiết
+                            </a>
+
+                        </div>
+                    </div>
+                </div>
+
+            </div> 
+            
+            <div class="mt-4 mb-4">
+                <div th:replace="~{fragments/pagination :: pagination(pageData=${pageData}, baseUrl='/volunteer/available-requests')}"></div>
+            </div>
+            
+        </div> <footer th:replace="~{fragments/footer :: footer}"></footer>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

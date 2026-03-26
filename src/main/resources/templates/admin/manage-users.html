@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<title>Quản lý Người dùng | Love Connection</title>
+<meta charset="UTF-8">
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+
+<link rel="stylesheet" th:href="@{/css/global.css}">
+</head>
+
+<body>
+
+	<div id="wrapper">
+
+		<div th:replace="~{admin/fragments/sidebar :: sidebar('users')}"></div>
+
+		<div id="page-content-wrapper">
+
+			<div th:replace="~{fragments/header}"></div>
+
+			<div class="container-fluid">
+
+				<div th:if="${success}"
+					class="alert alert-success alert-dismissible fade show mt-3"
+					role="alert">
+					<i class="fas fa-check-circle me-2"></i> <span th:text="${success}"></span>
+					<button type="button" class="btn-close" data-bs-dismiss="alert"
+							aria-label="Close">
+					</button>
+				</div>
+
+				<div th:if="${error}"
+					class="alert alert-danger alert-dismissible fade show mt-3"
+					role="alert">
+					<i class="fas fa-exclamation-triangle me-2"></i> 
+					<span th:text="${error}"></span>
+					<button type="button" class="btn-close" data-bs-dismiss="alert"
+							aria-label="Close">
+					</button>
+				</div>
+
+				<div class="d-flex justify-content-between align-items-center mb-4">
+					<h2 class="fw-bold mb-0">Quản lý Người dùng</h2>
+
+					<a href="/admin/create-operator"
+						class="btn text-white shadow-sm d-flex align-items-center gap-2"
+						style="background-color: #20B970;"> <i class="fas fa-plus"></i>Thêm Nhân Viên
+					</a>
+				</div>
+
+				<div class="card-box mb-4">
+					<form action="/admin/manage-users" method="get"
+						  class="row g-3 align-items-center">
+
+						<div class="col-md-4">
+							<label class="form-label small text-muted fw-bold">Từ khóa</label>
+							<div class="input-group">
+								<span class="input-group-text bg-white border-end-0"> 
+									<i class="fas fa-search text-muted"></i>
+								</span> 
+								<input type="text" name="keyword"
+									   class="form-control border-start-0 ps-0"
+									   placeholder="Tên, email, sđt..." th:value="${keyword}">
+							</div>
+						</div>
+
+						<div class="col-md-3">
+							<label class="form-label small text-muted fw-bold">Vai trò</label> 
+							<select name="role" class="form-select">
+								<option value="">-- Tất cả --</option>
+								<option value="OPERATOR" th:selected="${role == 'OPERATOR'}">Operator (Nhân viên)</option>
+								<option value="VOLUNTEER" th:selected="${role == 'VOLUNTEER'}">Volunteer (Tình nguyện)</option>
+							</select>
+						</div>
+
+						<div class="col-md-3">
+							<label class="form-label small text-muted fw-bold">Trạng thái</label> 
+							<select name="status" class="form-select">
+								<option value="">-- Tất cả --</option>
+								<option value="true" th:selected="${status == true}">Đang hoạt động</option>
+								<option value="false" th:selected="${status == false}">Đã khóa</option>
+							</select>
+						</div>
+
+						<div class="col-md-2 d-flex gap-2 align-items-end"
+							 style="height: 72px; padding-bottom: 2px;">
+							<button type="submit" class="btn text-white w-100 fw-bold"
+									style="background-color: #20B970;">Lọc
+							</button>
+
+							<a th:if="${keyword != null or role != null or status != null}"
+								href="/admin/manage-users"
+								class="btn btn-light border text-muted" title="Xóa bộ lọc">
+								<i class="fas fa-redo"></i>
+							</a>
+						</div>
+					</form>
+				</div>
+
+				<div class="card-box card-box-flex">
+
+					<div class="d-flex justify-content-between align-items-center mb-3">
+						<span class="fw-bold">Danh sách (Operator & Volunteer)</span> <span
+							  class="badge bg-light text-dark border"> <span
+							  th:if="${pageData != null}" th:text="${pageData.totalElements}">0</span>
+							 <span th:unless="${pageData != null}">0</span> users
+						</span>
+					</div>
+
+					<div class="table-responsive table-wrapper-grow">
+						<table class="table table-hover align-middle mb-0">
+							<thead class="table-light">
+								<tr>
+									<th width="50">#</th>
+									<th width="300">Họ tên & Vai trò</th>
+									<th>Liên hệ</th>
+									<th width="150">Trạng thái</th>
+									<th class="text-end" width="180">Hành động</th>
+								</tr>
+							</thead>
+
+							<tbody>
+
+								<tr th:each="user, iter : ${users}">
+									<td th:if="${pageData != null}"
+										th:text="${(pageData.number * pageData.size) + iter.count}">1</td>
+									<td th:unless="${pageData != null}" th:text="${iter.count}">1</td>
+
+									<td>
+										<div class="d-flex align-items-center">
+											<a th:href="@{'/admin/users/detail/' + ${user.userId}}"
+												class="d-flex align-items-center text-decoration-none text-dark">
+
+												<div class="me-3 position-relative">
+
+													<img
+														th:if="${user.avatar == null or #strings.isEmpty(user.avatar) or user.avatar == 'default-avatar.jpg' or user.avatar == 'default-avatar.png'}"
+														th:src="@{/images/default-avatar.jpg}"
+														class="rounded-circle border border-2 border-white shadow-sm"
+														style="width: 40px; height: 40px; object-fit: cover;"
+														alt="Mặc định"> 
+													
+													<img
+														th:unless="${user.avatar == null or #strings.isEmpty(user.avatar) or user.avatar == 'default-avatar.jpg' or user.avatar == 'default-avatar.png'}"
+														th:src="@{'/images/avatars/' + ${user.avatar}}"
+														class="rounded-circle border border-2 border-white shadow-sm"
+														style="width: 40px; height: 40px; object-fit: cover;"
+														alt="Avatar Upload"
+														onerror="this.onerror=null; this.src='/images/default-avatar.jpg';">
+												</div>
+
+												<div>
+													<div class="fw-bold" th:text="${user.fullName}">Tên User</div>
+													<small class="text-muted"> 
+														<i class="fas fa-user-tag me-1"></i> 
+														<span th:text="${user.role}">ROLE</span>
+													</small>
+												</div>
+											</a>
+										</div>
+									</td>
+
+									<td>
+										<div th:if="${user.phone}" class="mb-1">
+											<i class="fas fa-phone-alt text-success me-2 small"></i> 
+											<span th:text="${user.phone}">09xxxx</span>
+										</div>
+										<div th:if="${user.email}" class="small text-muted">
+											<i class="fas fa-envelope me-2"></i> 
+											<span th:text="${user.email}">email@gmail.com</span>
+										</div>
+									</td>
+
+									<td>
+										<span th:if="${user.status}" class="badge-soft-success"> 
+											<i class="fas fa-check-circle me-1"></i> Hoạt động
+										</span> 
+										<span th:unless="${user.status}" class="badge-soft-warning">
+											<i class="fas fa-lock me-1"></i> Đã khóa
+										</span>
+									</td>
+
+									<td class="text-end">
+										<a th:href="@{'/admin/users/toggle-status/' + ${user.userId}}"
+										   class="btn btn-outline-warning btn-sm mx-1"
+										   title="Khóa / Mở khóa"> 
+										   <i class="fas" th:classappend="${user.status} ? 'fa-lock' : 'fa-lock-open'"></i>
+										</a> 
+										
+										<a th:href="@{'/admin/users/edit/' + ${user.userId}}"
+										   class="btn btn-outline-primary btn-sm mx-1" title="Chỉnh sửa">
+											<i class="fas fa-pen"></i>
+										</a> 
+										
+										<a th:href="@{'/admin/users/delete/' + ${user.userId}}"
+										   class="btn btn-outline-danger btn-sm" title="Xóa"
+										   onclick="return confirm('Bạn có chắc muốn xóa tài khoản này không?');">
+											<i class="fas fa-trash"></i>
+										</a>
+									</td>
+								</tr>
+
+								<tr th:if="${users.empty}">
+									<td colspan="5" class="text-center py-5 text-muted"><i
+										class="fas fa-users-slash fa-3x mb-3 opacity-25"></i>
+										<div>Chưa có người dùng nào.</div>
+									</td>
+								</tr>
+
+							</tbody>
+						</table>
+					</div>
+
+					<div
+						th:replace="~{fragments/pagination :: pagination(pageData=${pageData}, baseUrl='/admin/manage-users')}"></div>
+				</div>
+
+			</div>
+
+			<div th:replace="~{fragments/footer}"></div>
+
+		</div>
+	</div>
+
+	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

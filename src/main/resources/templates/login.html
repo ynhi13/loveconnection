@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Đăng Nhập - Love Connection</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" th:href="@{/css/login-style.css}">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+	<div class="bg-image">
+
+		<div class="login-card">
+			<div class="mb-4">
+				<h3 class="login-title">
+					<i class="fas fa-lighthouse me-2 text-success"></i> Love Connection
+				</h3>
+				<p class="login-subtitle">Chào mừng trở lại! Đăng nhập để tiếp tục.</p>
+			</div>
+
+			<div th:if="${error}" class="alert alert-danger py-2 mb-4"
+				 style="font-size: 14px;">
+				<i class="fas fa-exclamation-circle me-2"></i> 
+				<span th:text="${error}"></span>
+			</div>
+
+			<div class="d-grid gap-2 mb-3">
+				<button class="btn btn-social">
+					<i class="fab fa-google text-danger me-2"></i> Đăng nhập với Google
+				</button>
+				<button class="btn btn-social">
+					<i class="fab fa-apple me-2"></i> Đăng nhập với Apple
+				</button>
+			</div>
+
+			<div class="divider">HOẶC</div>
+
+			<form action="/login" method="post">
+				<div class="mb-3 text-start">
+					<label class="form-label">Email</label> <input type="email"
+							name="email" class="form-control" th:value="${emailInput}"
+							placeholder="name@example.com" required>
+				</div>
+
+				<div class="mb-4 text-start">
+					<label class="form-label">Mật khẩu</label> <input type="password"
+							name="password" class="form-control" placeholder="••••••••"
+							required>
+				</div>
+
+				<div class="mb-4 text-start" th:if="${showCaptcha}">
+					<label class="form-label fw-bold text-danger"> 
+						<i class="fas fa-shield-alt me-1"></i> Xác thực bảo mật
+					</label>
+					<div class="input-group">
+						<span class="input-group-text bg-warning text-dark fw-bold"
+							th:text="${captchaQuestion}">5 + 3 = ?</span> <input type="text"
+							name="captchaAnswer" class="form-control"
+							placeholder="Nhập kết quả phép tính" required>
+					</div>
+					<small class="text-muted">Nhập sai quá 3 lần, vui lòng giải phép toán trên.</small>
+				</div>
+
+				<div class="d-grid">
+					<button type="submit" class="btn btn-primary btn-login">Đăng Nhập</button>
+				</div>
+			</form>
+
+			<div class="login-links d-flex justify-content-between mt-3">
+				<a href="/forgot-password" class="text-muted fw-normal"><small>Quên mật khẩu?</small></a> 
+				<span>Chưa có tài khoản? <a href="/register">Đăng ký</a></span>
+			</div>
+
+			<div class="login-footer">
+				<a th:href="@{/help-center}">Trợ giúp</a> • <a th:href="@{/contact}">Liên hệ</a> • <a th:href="@{/terms}">Điềukhoản</a> 
+				<br> 
+				© 2026 Love Connection. All rights reserved.
+			</div>
+		</div>
+	</div>
+
+	<script
+		src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

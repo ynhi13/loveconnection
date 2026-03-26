@@ -1,0 +1,42 @@
+<footer th:fragment="footer">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-4 mb-4">
+                <div class="d-flex align-items-center mb-3">
+                    <span style="font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--primary-green); font-weight: bold;">Love Connection</span>
+                </div>
+                <p class="small mb-4">Kết nối những tấm lòng hảo tâm đến với những mảnh đời bất hạnh một cách nhanh chóng, minh bạch và hiệu quả nhất.</p>
+                <div class="d-flex gap-3">
+                    <a href="#" class="text-white"><i class="fab fa-facebook fa-lg"></i></a>
+                    <a href="#" class="text-white"><i class="fab fa-twitter fa-lg"></i></a>
+                    <a href="#" class="text-white"><i class="fab fa-instagram fa-lg"></i></a>
+                </div>
+            </div>
+            <div class="col-lg-2 col-6 mb-4">
+                <h5 class="footer-title">Liên kết</h5>
+                <a th:href="@{/about}" class="footer-link">Về chúng tôi</a>
+                <a th:href="@{/campaigns}" class="footer-link">Hoạt động</a>
+                <a th:href="@{/join-volunteer}" class="footer-link">Tình nguyện viên</a>
+                <a th:href="@{/news}" class="footer-link">Blog Cộng đồng</a>
+            </div>
+            <div class="col-lg-2 col-6 mb-4">
+                <h5 class="footer-title">Hỗ trợ</h5>
+                <a th:href="@{/help-center}" class="footer-link">Trung tâm trợ giúp</a>
+                <a th:href="@{/terms}" class="footer-link">Điều khoản</a>
+                <a th:href="@{/policy}" class="footer-link">Chính sách</a>
+                <a th:href="@{/contact}" class="footer-link">Liên hệ</a>
+            </div>
+            <div class="col-lg-4 mb-4">
+                <h5 class="footer-title">Đăng ký nhận tin</h5>
+                <p class="small">Nhận thông tin về các hoạt động thiện nguyện mới nhất.</p>
+                <div class="input-group">
+                    <input type="text" class="form-control newsletter-input" placeholder="Email của bạn">
+                    <a th:href="@{/register}" class="newsletter-btn-link">Đăng ký</a>
+                </div>
+            </div>
+        </div>
+        <hr class="border-secondary mt-4">
+        <div class="text-center small">&copy; 2026 Love Connection. Thiết kế bởi NhiTruong.</div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</footer>

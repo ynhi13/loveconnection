@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Chính sách bảo mật | Love Connection</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+    <link th:href="@{/css/landingpage.css}" rel="stylesheet">
+</head>
+<body>
+    <div th:replace="~{fragments/header-public :: header}"></div>
+
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-9">
+                <h1 class="fw-bold mb-4 text-center">Chính sách bảo mật & Quyền riêng tư</h1>
+                <div class="bg-white p-5 rounded-4 shadow-sm text-muted" style="line-height: 1.8;">
+                    
+                    <h4 class="fw-bold text-dark">1. Thu thập thông tin</h4>
+                    <p>Chúng tôi chỉ thu thập các thông tin cần thiết (Họ tên, SĐT, Email, Địa chỉ) nhằm mục đích xác minh danh tính và kết nối hoạt động từ thiện. Chúng tôi cam kết không sử dụng dữ liệu này cho mục đích thương mại.</p>
+                    
+                    <h4 class="fw-bold text-dark mt-4">2. Chia sẻ thông tin</h4>
+                    <p>Thông tin của Người cần giúp đỡ (địa chỉ, hoàn cảnh) sẽ được hiển thị công khai ở mức độ hạn chế để kêu gọi hỗ trợ. Thông tin liên lạc chi tiết chỉ được chia sẻ cho Tình nguyện viên đã được hệ thống xác thực.</p>
+
+                    <h4 class="fw-bold text-dark mt-4">3. Quyền của người dùng</h4>
+                    <p>Bạn có quyền yêu cầu xem, chỉnh sửa hoặc xóa thông tin cá nhân của mình khỏi hệ thống Love Connection bất cứ lúc nào bằng cách liên hệ với bộ phận Admin.</p>
+
+                    <h4 class="fw-bold text-dark mt-4">4. Cookie & Tracking</h4>
+                    <p>Website sử dụng Cookie để lưu trạng thái đăng nhập và cải thiện trải nghiệm người dùng. Chúng tôi không sử dụng Cookie để theo dõi hành vi người dùng bên ngoài website này.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div th:replace="~{fragments/footer_public :: footer}"></div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

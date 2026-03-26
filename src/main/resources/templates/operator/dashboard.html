@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/header :: head}"></head>
+<body>
+
+	<div id="wrapper">
+
+		<div th:replace="~{operator/fragments/sidebar :: sidebar('dashboard')}"></div>
+		<div id="page-content-wrapper">
+			<div th:replace="~{fragments/header :: header}"></div>
+
+			<div class="container-fluid py-4">
+
+				<div class="d-flex justify-content-between align-items-center mb-4">
+					<h4 class="fw-bold" style="color: var(--text-dark);">Tổng quan hoạt động</h4>
+					<span class="text-muted small" th:text="${#temporals.format(T(java.time.LocalDate).now(), 'dd/MM/yyyy')}"></span>
+				</div>
+
+				<div class="row g-3 mb-4">
+
+					<div class="col-md-6">
+						<a th:href="@{/operator/requests}"
+							class="card shadow-sm border-0 h-100 text-decoration-none hover-shadow transition-all">
+							<div class="card-body d-flex align-items-center justify-content-between">
+								<div>
+									<h6 class="text-muted mb-2">Tổng Yêu cầu</h6>
+									<h3 class="fw-bold text-primary mb-0"
+										th:text="${statTotalRequests}">0</h3>
+								</div>
+								<div class="icon-shape bg-primary bg-opacity-10 text-primary rounded-3 p-3">
+									<i class="fas fa-file-alt fa-2x"></i>
+								</div>
+							</div>
+						</a>
+					</div>
+
+					<div class="col-md-6">
+						<a th:href="@{/operator/beneficiaries}"
+							class="card shadow-sm border-0 h-100 text-decoration-none hover-shadow transition-all">
+							<div class="card-body d-flex align-items-center justify-content-between">
+								<div>
+									<h6 class="text-muted mb-2">Người cần giúp</h6>
+									<h3 class="fw-bold text-info mb-0"
+										th:text="${statTotalBeneficiaries}">0</h3>
+								</div>
+								<div class="icon-shape bg-info bg-opacity-10 text-info rounded-3 p-3">
+									<i class="fas fa-user-injured fa-2x"></i>
+								</div>
+							</div>
+						</a>
+					</div>
+
+				</div>
+
+				<div class="row g-4 mb-4">
+					<div class="col-lg-6">
+						<div class="card-box h-100">
+							<h6 class="fw-bold mb-3 text-uppercase text-muted small">Tiến độ xử lý (7 ngày)</h6>
+							<div style="height: 280px;">
+								<canvas id="stackedBarChart"></canvas>
+							</div>
+						</div>
+					</div>
+
+					<div class="col-lg-6">
+						<div class="card-box h-100">
+							<h6 class="fw-bold mb-3 text-uppercase text-muted small">Xu hướng yêu cầu</h6>
+							<div style="height: 280px;">
+								<canvas id="lineChart"></canvas>
+							</div>
+						</div>
+					</div>
+
+					<div class="col-lg-4">
+						<div class="card-box h-100">
+							<h6 class="fw-bold mb-3 text-uppercase text-muted small">Tỷ lệ trạng thái</h6>
+							<div style="height: 250px; position: relative;">
+								<canvas id="doughnutChart"></canvas>
+								<div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); text-align: center;">
+									<span class="h4 fw-bold mb-0 d-block"
+										  th:text="${totalRequests}">0</span> 
+									<small class="text-muted" style="font-size: 10px;">Yêu cầu</small>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<div class="col-lg-8">
+						<div class="card-box h-100">
+							<h6 class="fw-bold mb-3 text-uppercase text-muted small">Khung giờ tiếp nhận nhiều nhất</h6>
+							<div style="height: 250px;">
+								<canvas id="heatmapChart"></canvas>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<div class="card-box py-3 mb-4">
+					<form action="/operator/dashboard" method="get" class="row g-3 align-items-center">
+						<div class="col-md-5">
+							<div class="input-group">
+								<span class="input-group-text bg-white border-end-0 text-muted">
+									<i class="fas fa-search"></i>
+								</span> 
+								<input type="text" name="keyword"
+									   class="form-control border-start-0 ps-0 shadow-none"
+									   placeholder="Tìm theo tiêu đề, người gửi..."
+									   th:value="${keyword}">
+							</div>
+						</div>
+
+						<div class="col-md-3">
+							<select name="status" class="form-select shadow-none">
+								<option value="" th:selected="${status == null}">-- Tất cả trạng thái --</option>
+								<option value="NEW" th:selected="${status == 'NEW'}">Mới</option>
+								<option value="ASSIGNED" th:selected="${status == 'ASSIGNED'}">Đang xử lý</option>
+								<option value="DONE" th:selected="${status == 'DONE'}">Đã xong</option>
+							</select>
+						</div>
+
+						<div class="col-md-2">
+							<button type="submit" class="btn btn-custom-primary w-100">
+								<i class="fas fa-filter me-1"></i> Lọc
+							</button>
+						</div>
+						<div class="col-md-2">
+							<a href="/operator/dashboard" class="btn btn-light w-100 border text-muted">Đặt lại</a>
+						</div>
+					</form>
+				</div>
+
+				<div class="card-box">
+					<div class="d-flex justify-content-between align-items-center mb-3">
+						<h5 class="fw-bold m-0 text-dark">Danh sách yêu cầu mới nhất</h5>
+						<a th:href="@{/operator/requests}"
+						   class="btn btn-sm btn-outline-secondary"> Xem tất cả 
+						   <i class="fas fa-arrow-right ms-1"></i>
+						</a>
+					</div>
+
+					<div class="table-responsive">
+						<table class="table table-hover align-middle">
+							<thead class="table-light">
+								<tr>
+									<th class="text-center" style="width: 80px;">ID</th>
+									<th>Tiêu đề</th>
+									<th>Người cần giúp</th>
+									<th>Ngày tạo</th>
+									<th>Trạng thái</th>
+									<th style="width: 50px;"></th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr th:if="${requestList == null or requestList.empty}">
+									<td colspan="6" class="text-center text-muted py-4">
+										<i class="fas fa-inbox fa-2x mb-2 d-block opacity-25"></i> Chưa có dữ liệu phù hợp
+									</td>
+								</tr>
+
+								<tr th:each="req : ${requestList}">
+									<td class="text-center fw-bold text-success"
+										th:text="'#' + ${req.requestId}">
+									</td>
+									<td class="fw-semibold" th:text="${req.title}"></td>
+									<td>
+										<div th:text="${req.beneficiary.fullName}"></div> 
+										<small class="text-muted" th:text="${req.beneficiary.phone}"></small>
+									</td>
+									<td th:text="${#temporals.format(req.createdAt, 'dd/MM/yyyy HH:mm')}"></td>
+									<td>
+										<span th:if="${req.status == 'NEW'}"
+											  class="badge-soft-warning"> <i class="fas fa-star me-1"></i> Mới
+										</span> 
+										
+										<span th:if="${req.status == 'ASSIGNED'}"
+											  class="badge-soft-info">
+											  <i class="fas fa-spinner fa-spin me-1"></i> Đang xử lý 
+										</span> 
+										<span th:if="${req.status == 'DONE'}" class="badge-soft-success">
+											<i class="fas fa-check-circle me-1"></i> Hoàn thành
+										</span>
+									</td>
+									<td>
+										<a th:href="@{'/operator/request-detail/' + ${req.requestId}}"
+											class="btn btn-sm btn-light text-muted"> 
+											<i class="fas fa-ellipsis-v"></i>
+										</a>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+					</div>
+				</div>
+
+			</div>
+			<div th:replace="~{fragments/footer}"></div>
+		</div>
+	</div>
+
+	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+	<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+	<script src="https://cdn.jsdelivr.net/npm/chartjs-chart-matrix@2.0.1"></script>
+	<script src="/js/dashboard-common.js"></script>
+
+	<script th:inline="javascript">
+    /* Gọi hàm vẽ biểu đồ từ dashboard-common.js */
+    
+    // 1. Stacked Bar
+    DashboardCharts.renderStackedBar(
+        'stackedBarChart',
+        [[${chartLabels}]],        // Labels ngày
+        [[${chartDataNew}]],       // List<Long>
+        [[${chartDataProcessing}]],// List<Long>
+        [[${chartDataDone}]]       // List<Long>
+    );
+
+    // 2. Line Chart
+    DashboardCharts.renderLineChart(
+        'lineChart',
+        [[${chartLabels}]],
+        [[${chartDataTotal}]]      // List<Long>
+    );
+
+    // 3. Doughnut Chart
+    DashboardCharts.renderStatusDoughnut(
+        'doughnutChart',
+        [[${countNew}]],           // Long
+        [[${countProcessing}]],    // Long (hoặc countAssigned)
+        [[${countDone}]]           // Long
+    );
+
+    // 4. Heatmap
+    // Backend cần trả về List<Map<String, Object>>
+    // Ví dụ: [{x: 9, y: 'T2', v: 5}, {x: 10, y: 'T2', v: 2}...]
+    DashboardCharts.renderHeatmap(
+        'heatmapChart',
+        [[${heatmapData}]] 
+    );
+</script>
+
+</body>
+</html>

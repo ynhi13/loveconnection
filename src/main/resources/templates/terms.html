@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Điều khoản sử dụng | Love Connection</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+    
+    <link th:href="@{/css/landingpage.css}" rel="stylesheet">
+</head>
+<body>
+    <div th:replace="~{fragments/header-public :: header}"></div>
+
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-9">
+                <h1 class="fw-bold mb-4 text-center">Điều khoản sử dụng</h1>
+                <div class="bg-white p-5 rounded-4 shadow-sm text-muted" style="line-height: 1.8;">
+                    <h4 class="fw-bold text-dark">1. Giới thiệu</h4>
+                    <p>Chào mừng bạn đến với Love Connection. Khi sử dụng hệ thống, bạn đồng ý tuân thủ các điều khoản sau nhằm đảm bảo sự minh bạch và an toàn cho cộng đồng.</p>
+                    
+                    <h4 class="fw-bold text-dark mt-4">2. Trách nhiệm người dùng</h4>
+                    <p>Người dùng cam kết cung cấp thông tin trung thực về hoàn cảnh khó khăn. Mọi hành vi gian lận trục lợi sẽ bị khóa tài khoản vĩnh viễn và báo cáo cơ quan chức năng.</p>
+
+                    <h4 class="fw-bold text-dark mt-4">3. Bảo mật thông tin</h4>
+                    <p>Chúng tôi cam kết bảo mật thông tin cá nhân của người dùng (số điện thoại, địa chỉ) và chỉ chia sẻ cho Tình nguyện viên đã được xác thực khi thực hiện nhiệm vụ.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div th:replace="~{fragments/footer_public :: footer}"></div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

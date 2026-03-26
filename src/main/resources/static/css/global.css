@@ -1,0 +1,828 @@
+:root {
+	--primary-color: #20B970; /* Xanh lá chủ đạo */
+	--primary-light-bg: rgba(32, 185, 112, 0.15);
+	--warning-custom: #FF7B38; /* Màu cam bạn yêu cầu */
+	--warning-light-bg: rgba(255, 123, 56, 0.15); /* Nền cam nhạt */
+	--text-dark: #333333;
+	--text-gray: #6c757d;
+	--text-muted: #8898aa;
+	--bg-light: #f4f6f9;
+	--sidebar-width: 290px;
+	--header-height: 90px;
+	/* Chiều cao chung cho cả Header và Logo bên trái */
+}
+
+body {
+	font-family: 'Segoe UI', sans-serif;
+	background-color: var(--bg-light);
+	color: var(--text-dark);
+}
+
+/* --- HEADER CUSTOM STYLES --- */
+
+/* 1. Phần Text bên trái (Ngày & Lời chào) - Giữ nguyên */
+.header-welcome-text {
+	font-size: 0.9rem;
+	font-weight: 700;
+	color: var(--text-dark);
+}
+
+.header-date-text {
+	font-size: 0.75rem;
+	color: #8898aa;
+	margin-bottom: 2px;
+}
+
+/* 2. Nút chuông hình tròn (Notification) */
+.btn-icon-circle {
+	width: 45px;
+	height: 45px;
+	background-color: #ffffff; /* Nền trắng hoặc xám nhạt tùy thích */
+	border: 1px solid #e2e8f0; /* Viền nhẹ giống ảnh mẫu */
+	border-radius: 50%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	transition: all 0.2s;
+	color: #5e6e82;
+	position: relative;
+}
+
+.btn-icon-circle:hover {
+	background-color: #f8f9fa;
+	color: var(--primary-color);
+	border-color: var(--primary-color);
+}
+
+/* Badge số thông báo (Màu cam #FF7B38) */
+.badge-notification {
+	background-color: #FF7B38;
+	color: #fff;
+	font-size: 0.65rem;
+	position: absolute;
+	top: -2px;
+	right: -2px;
+	border: 2px solid #fff;
+	width: 20px;
+	height: 20px;
+	border-radius: 50%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-weight: 700;
+}
+
+/* 3. User Profile Pill (STYLE GIỐNG ẢNH MẪU) */
+.user-profile-pill {
+	display: flex;
+	align-items: center;
+	background-color: #ffffff;
+	border: 1px solid #e2e8f0; /* Viền xám nhạt */
+	border-radius: 50px; /* Bo tròn dạng viên thuốc */
+	padding: 4px 16px 4px 4px;
+	/* Padding: Trái ít (cho avatar), Phải nhiều (cho mũi tên) */
+	transition: all 0.2s;
+	cursor: pointer;
+	min-width: 200px; /* Độ rộng tối thiểu cho đẹp */
+}
+
+.user-profile-pill:hover {
+	border-color: var(--primary-color);
+	box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+/* Avatar trong Pill */
+.user-profile-pill .avatar-img, .user-profile-pill .avatar-initial {
+	width: 38px;
+	height: 38px;
+	border-radius: 50%;
+	flex-shrink: 0; /* Không bị méo khi co lại */
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	/* Đảm bảo không bị lệch dòng */
+	padding: 0;
+	margin: 0;
+	font-size: 16px; /* Cỡ chữ vừa phải */
+	font-weight: 600;
+	/* Màu sắc (giữ nguyên) */
+	background-color: #20B970;
+	color: #fff;
+}
+
+/* Text Info bên cạnh Avatar */
+.user-info-stack {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	margin-left: 10px; /* Cách avatar một chút */
+	margin-right: auto; /* Đẩy mũi tên dropdown sang phải cùng */
+	line-height: 1.3;
+}
+
+.user-name {
+	font-weight: 700;
+	font-size: 0.9rem;
+	color: var(--text-dark);
+}
+
+.user-role {
+	font-size: 0.75rem;
+	color: #8898aa;
+	font-weight: 500;
+}
+
+/* CSS cho Logo trong Sidebar */
+.sidebar-logo {
+	width: 50px; /* Kích thước chiều rộng */
+	height: 50px; /* Kích thước chiều cao */
+	object-fit: cover; /* Đảm bảo ảnh không bị méo nếu tỉ lệ không vuông */
+	border-radius: 50%; /* Bo tròn logo (nếu muốn logo hình tròn) */
+	/* border-radius: 5px;  <- Dùng dòng này nếu muốn logo hình vuông bo góc nhẹ */
+}
+
+/* Căn chỉnh lại text brand cho đẹp hơn */
+.sidebar-brand {
+	height: var(--header-height); /* Dùng chiều cao chung */
+	padding: 0 1.5rem;
+	/* Chỉ giữ padding trái phải, bỏ padding trên dưới */
+	font-size: 1.4rem;
+	font-weight: 800;
+	color: var(--primary-color);
+	display: flex;
+	align-items: center; /* Căn giữa logo theo chiều dọc */
+	justify-content: flex-start;
+	/* Căn logo sang trái (hoặc center nếu muốn giữa) */
+	border-bottom: 1px solid #f0f0f0;
+	margin-bottom: 0; /* Bỏ margin bottom để viền kẻ khớp với bên phải */
+	color: #333; /* Hoặc màu chủ đạo của bạn */
+	font-size: 1.2rem;
+}
+
+/* --- BADGES TRẠNG THÁI (STYLE SOFT) --- */
+.badge-soft-success {
+	background-color: var(--primary-light-bg);
+	color: var(--primary-color);
+	border: 1px solid rgba(32, 185, 112, 0.1);
+	padding: 6px 12px;
+	border-radius: 6px;
+	font-weight: 600;
+	font-size: 0.85rem;
+}
+
+.badge-soft-warning {
+	background-color: var(--warning-light-bg);
+	color: var(--warning-custom); /* Chữ màu cam đậm #FF7B38 */
+	border: 1px solid rgba(255, 123, 56, 0.1);
+	padding: 6px 12px;
+	border-radius: 6px;
+	font-weight: 600;
+	font-size: 0.85rem;
+}
+
+.badge-soft-info {
+	background-color: rgba(13, 202, 240, 0.15);
+	color: #0dcaf0;
+	padding: 6px 12px;
+	border-radius: 6px;
+	font-weight: 600;
+	font-size: 0.85rem;
+}
+
+/* --- SIDEBAR TINH GỌN --- */
+#sidebar-wrapper {
+	width: var(--sidebar-width);
+	min-width: var(--sidebar-width);
+	max-width: var(--sidebar-width);
+	background-color: #ffffff;
+	border-right: 1px solid #dee2e6;
+	
+	position: fixed; /* Neo cố định */
+    top: 0;
+    left: 0;
+    height: 100vh; /* Chiều cao luôn full màn hình */
+    z-index: 1030; /* Cao hơn nội dung một chút */
+    
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto; /* Cho phép cuộn riêng trong menu nếu quá dài */
+    overflow-x: hidden;
+    transition: margin 0.25s ease-out;
+    /*
+	min-height: 100vh;
+	position: sticky;
+	top: 0;
+	z-index: 10;
+	display: flex;
+	flex-direction: column;
+	overflow-y: auto;
+	
+	overflow-x: hidden; 	Ẩn thanh cuộn ngang bắt buộc 
+    overflow-y: auto;   	Vẫn cho phép cuộn dọc nếu menu dài 
+    */
+}
+
+.sidebar-brand {
+	padding: 1.5rem;
+	font-size: 1.4rem;
+	font-weight: 800;
+	color: var(--primary-color);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	border-bottom: 1px solid #f0f0f0;
+	margin-bottom: 10px;
+}
+
+.sidebar-group-title {
+	color: #adb5bd;
+	font-size: 0.75rem;
+	font-weight: 700;
+	text-transform: uppercase;
+	padding: 1rem 1.5rem 0.5rem 1.5rem;
+	letter-spacing: 0.5px;
+}
+
+.list-group-item {
+	border: none;
+	padding: 11px 24px;
+	font-size: 0.95rem;
+	color: #555;
+	font-weight: 500;
+	transition: all 0.2s;
+	margin: 2px 12px;
+	border-radius: 8px;
+	display: flex;
+	align-items: center;
+}
+
+.list-group-item i {
+	width: 24px;
+	text-align: center;
+	margin-right: 12px;
+	font-size: 1.1rem;
+}
+
+.list-group-item:hover {
+	background-color: #f8f9fa;
+	color: var(--primary-color);
+}
+
+.list-group-item.active {
+	background-color: var(--primary-light-bg);
+	color: var(--primary-color);
+	font-weight: 700;
+}
+
+/* --- LAYOUT & UTILS --- */
+#wrapper {
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+	min-height: 100vh;
+	overflow-x: hidden; /* chặn hở nền */
+}
+
+#page-content-wrapper {
+	/* Đảm bảo nội dung nằm bên phải Sidebar */
+    margin-left: var(--sidebar-width); 
+    
+    /* Tính toán chiều rộng chính xác: 100% màn hình trừ đi Sidebar */
+    /* Điều này giúp nội dung không bị tràn ngang (horizontal scroll) */
+    width: calc(100% - var(--sidebar-width));
+    
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    padding-top: var(--header-height);
+    
+    /* Bổ sung: Giúp layout mượt hơn */
+    transition: all 0.3s;
+}
+
+.container-fluid {
+	flex: 1;
+	padding: 20px 30px;
+}
+
+.navbar-custom {
+	background-color: #ffffff;
+	box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+	height: var(--header-height); /* Sửa thành biến chung (thay vì 70px) */;
+	padding: 0 30px;
+	display: flex; /* Đảm bảo nội dung bên trong căn giữa */
+	align-items: center;
+	
+	/* --- Thay đổi logic từ Sticky sang Fixed --- */
+    position: fixed; /* Cố định vị trí so với cửa sổ trình duyệt */
+    top: 0;
+    right: 0;
+    
+    /* Quan trọng: Đẩy header sang phải bằng đúng độ rộng Sidebar */
+    /* Để nó không đè lên Sidebar */
+    left: var(--sidebar-width); 
+    
+    /* Đảm bảo Header nổi lên trên cùng */
+    z-index: 1020; 
+    
+    /* Reset width để nó tự động giãn hết phần còn lại */
+    width: auto; 
+    transition: left 0.3s ease; /* Hiệu ứng mượt nếu sau này bạn làm ẩn hiện sidebar */
+}
+
+.card-box {
+	background: #fff;
+	border-radius: 12px;
+	padding: 24px;
+	margin-bottom: 24px;
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+	border: 1px solid rgba(0, 0, 0, 0.03);
+}
+
+.stat-icon {
+	width: 48px;
+	height: 48px;
+	background-color: var(--primary-light-bg);
+	color: var(--primary-color);
+	border-radius: 10px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 1.2rem;
+}
+
+footer {
+	background: #fff;
+	padding: 15px;
+	text-align: center;
+	border-top: 1px solid #dee2e6;
+	color: var(--text-gray);
+	font-size: 0.85rem;
+	
+	width: 100%;
+}
+
+/* --- PROFILE PAGE CUSTOM --- */
+
+/* Avatar lớn ở trang profile */
+.profile-avatar-lg, .profile-avatar-initial-lg {
+	width: 110px;
+	height: 110px;
+	border-radius: 50%;
+	object-fit: cover;
+	border: 4px solid #fff; /* Viền trắng tách biệt nền */
+}
+
+.profile-avatar-initial-lg {
+	background-color: var(--primary-color);
+	color: #fff;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 40px;
+	font-weight: 700;
+}
+
+/* Nút camera nhỏ để upload ảnh */
+.btn-upload-icon {
+	position: absolute;
+	bottom: 5px;
+	right: 5px;
+	width: 32px;
+	height: 32px;
+	background-color: #fff;
+	border: 1px solid #dee2e6;
+	border-radius: 50%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	cursor: pointer;
+	color: #555;
+	transition: all 0.2s;
+	box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.btn-upload-icon:hover {
+	background-color: var(--primary-color);
+	color: #fff;
+	border-color: var(--primary-color);
+}
+
+/* Custom Button màu xanh lá chủ đạo */
+.btn-custom-primary {
+	background-color: var(--primary-color);
+	border-color: var(--primary-color);
+	color: #fff;
+	font-weight: 600;
+}
+
+.btn-custom-primary:hover {
+	background-color: #1aa563; /* Màu tối hơn 1 chút khi hover */
+	border-color: #1aa563;
+	color: #fff;
+}
+
+.avatar-warning {
+    width:36px;
+    height:36px;
+    background:#fff4e8;
+    color:#FF7B38;
+}
+
+.avatar-success {
+    width:36px;
+    height:36px;
+    background:#eafaf4;
+    color:#20B970;
+}
+
+.avatar-primary {
+    width:36px;
+    height:36px;
+    background:#eef2ff;
+    color:#4f46e5;
+}
+
+/* =========================================
+   PHẦN BỔ SUNG: CUSTOM PAGINATION & LAYOUT
+   ========================================= */
+
+/* 1. Layout để đẩy phân trang xuống đáy (Sticky Pagination) */
+
+/* Thêm class này vào cùng thẻ div .card-box chứa bảng */
+/* Ví dụ: <div class="card-box card-box-flex"> */
+.card-box-flex {
+    display: flex;
+    flex-direction: column;
+    /* Chiều cao tối thiểu, giúp đẩy phân trang xuống dưới dù ít dữ liệu */
+    min-height: 75vh; 
+}
+
+/* Class này dùng bao quanh thẻ <table> hoặc .table-responsive */
+/* Tác dụng: Chiếm hết khoảng trống thừa để đẩy pagination xuống đáy */
+.table-wrapper-grow {
+    flex-grow: 1;
+}
+
+/* 2. Giao diện Phân trang (Style giống mẫu ảnh) */
+.pagination-container {
+    margin-top: 20px;
+    display: flex;
+    justify-content: flex-end; /* Căn phải hoặc center tùy ý */
+}
+
+/* Reset style mặc định của Bootstrap */
+.pagination-custom {
+    display: flex;
+    padding-left: 0;
+    list-style: none;
+    gap: 6px; /* Khoảng cách giữa các ô số */
+}
+
+.pagination-custom .page-item .page-link {
+    position: relative;
+    display: block;
+    padding: 8px 16px;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.25;
+    color: var(--primary-color); /* Chữ màu xanh #20B970 */
+    background-color: #fff;
+    border: 1px solid #e2e8f0; /* Viền xám nhạt */
+    border-radius: 6px; /* Bo góc nhẹ giống ảnh */
+    transition: all 0.2s ease-in-out;
+    text-decoration: none;
+    min-width: 40px; /* Đảm bảo ô vuông vức đẹp */
+    text-align: center;
+}
+
+/* Trạng thái Hover */
+.pagination-custom .page-item:not(.active) .page-link:hover {
+    color: #168f55;
+    background-color: #f0fdf4; /* Nền xanh rất nhạt khi hover */
+    border-color: var(--primary-color);
+    z-index: 2;
+}
+
+/* Trạng thái Active (Đang chọn - Màu xanh full nền) */
+.pagination-custom .page-item.active .page-link {
+    z-index: 3;
+    color: #fff;
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+    box-shadow: 0 4px 6px rgba(32, 185, 112, 0.25); /* Bóng đổ nhẹ màu xanh */
+}
+
+/* Trạng thái Disabled (Nút prev/next khi hết trang hoặc dấu ...) */
+.pagination-custom .page-item.disabled .page-link {
+    color: #a0aec0;
+    pointer-events: none;
+    background-color: #fff;
+    border-color: #edf2f7;
+}
+
+/* Custom riêng cho nút icon << >> để căn giữa icon đẹp hơn */
+.pagination-custom .page-link span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+}
+
+/* Nút gửi dùng chung Blog + Community */
+.btn-send {
+    background-color: var(--warning-custom); /* màu bên community */
+    color: #fff;
+    border: none;
+    transition: all 0.2s ease;
+}
+
+.btn-send:hover {
+    background-color: #e0a800; /* đậm hơn nhẹ khi hover */
+    color: #fff;
+}
+
+.btn-send i {
+    color: #fff;
+}
+
+/* --- PROFILE TABS --- */
+.profile-tabs .nav-link {
+    color: var(--text-gray);
+    font-weight: 600;
+    border-radius: 8px;
+    padding: 10px 18px;
+}
+
+.profile-tabs .nav-link.active {
+    background-color: var(--primary-light-bg);
+    color: var(--primary-color);
+}
+
+/* --- CUSTOM MODAL EDIT POST --- */
+.img-preview-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.img-preview-item {
+    width: 100%;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid #dee2e6;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+/* 1. Vùng Upload nét đứt hiện đại */
+.upload-zone-dashed {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 25px 10px;
+    border: 2px dashed #bbf7d0; /* Viền xanh rất nhạt */
+    background-color: #f0fdf4;  /* Nền xanh siêu nhạt */
+    border-radius: 12px;
+    color: var(--primary-color);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-align: center;
+}
+
+.upload-zone-dashed:hover {
+    border-color: var(--primary-color);
+    background-color: #dcfce7;
+    transform: translateY(-2px); /* Nhảy nhẹ lên khi hover */
+}
+
+.upload-zone-dashed i {
+    font-size: 1.8rem;
+    margin-bottom: 8px;
+    color: var(--primary-color);
+}
+
+/* 2. Textarea & Input khi bấm vào sẽ ra màu Xanh lá (thay vì xanh dương mặc định) */
+.form-control:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 0.25rem rgba(32, 185, 112, 0.25);
+}
+
+/* 3. Hiệu ứng làm mờ ảnh cũ nâng cao */
+.old-images-overlay {
+    opacity: 0.3;
+    filter: grayscale(100%); /* Chuyển sang trắng đen */
+    pointer-events: none;
+    position: relative;
+}
+
+/* Thêm chữ "SẼ BỊ THAY THẾ" đè lên khi chọn ảnh mới */
+.old-images-overlay::after {
+    content: "SẼ BỊ XÓA";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(0, 0, 0, 0.7);
+    color: #fff;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: bold;
+    z-index: 10;
+    white-space: nowrap;
+}
+
+.modal-xl-custom {
+    max-width: 1140px; /* Độ rộng tối đa cho màn hình lớn */
+}
+
+/* Xử lý khi màn hình nhỏ (Mobile/Tablet) */
+@media (max-width: 768px) {
+    #page-content-wrapper {
+        margin-left: 0;
+        width: 100%; /* Trên mobile thì full màn hình */
+        padding-top: 90px;
+    }
+}
+
+/* Nút mở chat */
+.chatbot-toggler {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    height: 50px;
+    width: 50px;
+    background: var(--primary-color); /* Đồng bộ màu hệ thống */
+    color: #fff;
+    border: none;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    z-index: 9999;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+.chatbot-toggler:hover {
+    transform: scale(1.1);
+    background-color: #1aa563;
+}
+
+/* Cửa sổ chat */
+.chatbot-window {
+    position: fixed;
+    bottom: 90px;
+    right: 30px;
+    width: 350px;
+    height: 450px;
+    background: #fff;
+    border-radius: 15px;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.15);
+    opacity: 0;
+    pointer-events: none;
+    transform: scale(0.5);
+    transform-origin: bottom right;
+    transition: all 0.2s cubic-bezier(0.68, -0.55, 0.27, 1.55); /* Hiệu ứng nảy */
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid #e2e8f0;
+}
+
+/* Hiệu ứng mở chat */
+body.show-chatbot .chatbot-window {
+    opacity: 1;
+    pointer-events: auto;
+    transform: scale(1);
+}
+
+/* Header của box chat */
+.chat-header {
+    background: var(--primary-color);
+    padding: 15px;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.chat-header h5 { margin: 0; font-size: 1rem; font-weight: bold; }
+.chat-header span { cursor: pointer; font-size: 1.2rem; transition: opacity 0.2s; }
+.chat-header span:hover { opacity: 0.7; }
+
+/* Nội dung chat */
+.chat-body {
+    flex: 1;
+    padding: 15px;
+    overflow-y: auto;
+    background: #f8f9fa;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.chat-message {
+    display: flex;
+    align-items: flex-end;
+    max-width: 80%;
+}
+
+.chat-message.bot { align-self: flex-start; }
+.chat-message.user { align-self: flex-end; flex-direction: row-reverse; }
+
+.message-text {
+    padding: 10px 14px;
+    border-radius: 12px;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    word-wrap: break-word;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+}
+
+.chat-message.bot .message-text {
+    background: #fff;
+    color: #333;
+    border: 1px solid #e9ecef;
+    border-bottom-left-radius: 2px;
+}
+
+.chat-message.user .message-text {
+    background: var(--primary-color);
+    color: #fff;
+    border-bottom-right-radius: 2px;
+}
+
+.bot-icon {
+    width: 28px; height: 28px;
+    background: var(--primary-light-bg);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.8rem; color: var(--primary-color);
+    margin-right: 8px;
+    flex-shrink: 0;
+}
+
+/* Footer nhập liệu */
+.chat-footer {
+    padding: 12px;
+    border-top: 1px solid #eee;
+    background: #fff;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.chat-footer textarea {
+    width: 100%;
+    border: 1px solid #dee2e6;
+    border-radius: 20px;
+    padding: 10px 15px;
+    resize: none;
+    height: 42px; /* Fixed height for single line feel */
+    font-size: 0.9rem;
+    outline: none;
+    overflow: hidden;
+    background-color: #f8f9fa;
+    transition: border-color 0.2s;
+}
+
+.chat-footer textarea:focus {
+    border-color: var(--primary-color);
+    background-color: #fff;
+}
+
+.chat-footer button {
+    background: none;
+    border: none;
+    color: var(--primary-color);
+    font-size: 1.25rem;
+    cursor: pointer;
+    transition: transform 0.2s;
+    padding: 0 5px;
+}
+
+.chat-footer button:hover {
+    transform: scale(1.1);
+}
+
+/* Animation typing */
+.typing-dots span {
+    display: inline-block;
+    width: 5px; height: 5px;
+    background: #aaa;
+    border-radius: 50%;
+    animation: typing 1s infinite ease-in-out;
+    margin: 0 2px;
+}
+.typing-dots span:nth-child(1) { animation-delay: 0s; }
+.typing-dots span:nth-child(2) { animation-delay: 0.2s; }
+.typing-dots span:nth-child(3) { animation-delay: 0.4s; }
+@keyframes typing { 
+    0%, 100% { transform: translateY(0); } 
+    50% { transform: translateY(-5px); } 
+}

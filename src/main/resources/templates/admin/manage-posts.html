@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<title>Quản lý Bài viết | Love Connection</title>
+<meta charset="UTF-8">
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+<link rel="stylesheet" th:href="@{/css/global.css}">
+</head>
+
+<body>
+
+	<div id="wrapper">
+
+		<div th:replace="~{admin/fragments/sidebar :: sidebar(activePage='posts')}"></div>
+
+		<div id="page-content-wrapper">
+
+			<nav th:replace="~{fragments/header :: header}"></nav>
+
+			<div class="container-fluid">
+
+				<!-- ===== TITLE ===== -->
+				<div class="d-flex justify-content-between align-items-center mb-4">
+					<h2 class="fw-bold mb-0">Quản lý Bài viết</h2>
+				</div>
+
+				<!-- ===== ALERT ===== -->
+				<div th:if="${successMessage}"
+					class="alert alert-success alert-dismissible fade show">
+					<i class="fas fa-check-circle me-2"></i> 
+					<span th:text="${successMessage}"></span>
+					<button class="btn-close" data-bs-dismiss="alert"></button>
+				</div>
+
+				<div th:if="${errorMessage}"
+					class="alert alert-danger alert-dismissible fade show">
+					<i class="fas fa-exclamation-triangle me-2"></i> 
+					<span th:text="${errorMessage}"></span>
+					<button class="btn-close" data-bs-dismiss="alert"></button>
+				</div>
+
+				<!-- SEARCH & FILTER  -->
+				<div class="card-box mb-4">
+					<form method="get" action="/admin/manage-posts"
+						  class="row g-3 align-items-center">
+
+						<!-- KEYWORD -->
+						<div class="col-md-6">
+							<label class="form-label small text-muted fw-bold">Từ khóa</label>
+							<div class="input-group">
+								<span class="input-group-text bg-white border-end-0"> 
+									<i class="fas fa-search text-muted"></i>
+								</span> 
+								<input type="text" name="keyword"
+										class="form-control border-start-0 ps-0"
+										placeholder="Tên người đăng hoặc nội dung..."
+										th:value="${keyword}">
+							</div>
+						</div>
+
+						<!-- STATUS -->
+						<div class="col-md-4">
+							<label class="form-label small text-muted fw-bold">Trạng thái</label> 
+							<select name="status" class="form-select">
+								<option value="">-- Tất cả trạng thái --</option>
+								<option value="true" th:selected="${status == 'true'}"> Đang hiển thị</option>
+								<option value="false" th:selected="${status == 'false'}"> Đã khóa</option>
+							</select>
+						</div>
+
+						<!-- ACTION -->
+						<div class="col-md-2 d-flex gap-2 align-items-end"
+							 style="height: 72px; padding-bottom: 2px;">
+
+							<!-- FILTER -->
+							<button type="submit" class="btn text-white w-100 fw-bold"
+									style="background-color: #20B970;">Lọc
+							</button>
+
+							<!-- RESET (only show when filtering) -->
+							<a th:if="${keyword != null or status != null}"
+								href="/admin/manage-posts"
+								class="btn btn-light border text-muted" title="Xóa bộ lọc">
+								<i class="fas fa-redo"></i>
+							</a>
+						</div>
+
+					</form>
+				</div>
+
+
+				<!-- ===== TABLE ===== -->
+				<div class="card-box card-box-flex">
+
+					<div class="d-flex justify-content-between align-items-center mb-3">
+						<span class="fw-bold fs-5">Danh sách bài viết</span> 
+						
+						<span class="badge bg-light text-dark border">
+                        <span th:if="${pageData != null}" th:text="${pageData.totalElements}">0</span>
+                        <span th:unless="${pageData != null}">0</span> bài viết
+                    </span>
+					</div>
+
+					<div class="table-responsive table-wrapper-grow">
+						<table class="table table-hover align-middle mb-0">
+							<thead class="bg-light">
+								<tr>
+									<th width="70">ID</th>
+									<th width="260">Người đăng</th>
+									<th>Nội dung</th>
+									<th width="160">Ngày đăng</th>
+									<th width="150" class="text-center">Trạng thái</th>
+									<th width="150" class="text-end">Hành động</th>
+								</tr>
+							</thead>
+
+							<tbody>
+
+								<tr th:each="post : ${posts}"
+									th:onclick="'location.href=\'/admin/post-detail/' + ${post.id} + '\''"
+									style="cursor: pointer">
+
+									<td class="fw-bold text-muted">#<span th:text="${post.id}"></span></td>
+
+									<td>
+										<div class="d-flex align-items-center">
+											<img th:src="@{'/images/avatars/' + ${post.author.avatar}}"
+												onerror="this.src='/images/default-avatar.jpg'"
+												class="rounded-circle border me-2"
+												style="width: 36px; height: 36px; object-fit: cover">
+											<div>
+												<div class="fw-bold" th:text="${post.author.fullName}"></div>
+												<small class="text-muted" th:text="${post.author.email}"></small>
+											</div>
+										</div>
+									</td>
+
+									<td>
+										<span class="text-secondary text-truncate d-block"
+											  style="max-width: 380px" th:text="${post.content}"></span>
+									</td>
+
+									<td th:text="${#temporals.format(post.createdAt,'dd/MM/yyyy HH:mm')}"></td>
+
+									<td class="text-center">
+										<span th:if="${post.active}" class="badge-soft-success">
+											<i class="fas fa-check-circle me-1"></i>Hiển thị
+										</span> 
+										
+										<span th:unless="${post.active}" class="badge-soft-warning">
+											<i class="fas fa-lock me-1"></i>Đã khóa
+										</span>
+									</td>
+
+									<td class="text-end">
+										<a th:href="@{'/admin/toggle-post/' + ${post.id}}"
+											class="btn btn-sm btn-outline-warning me-1"
+											onclick="event.stopPropagation();return confirm('Thay đổi trạng thái?')">
+											<i class="fas fa-lock"></i>
+										</a> 
+										<a th:href="@{'/admin/delete-post/' + ${post.id}}"
+											class="btn btn-sm btn-outline-danger"
+											onclick="event.stopPropagation();return confirm('Xóa bài viết này?')">
+											<i class="fas fa-trash"></i>
+										</a>
+									</td>
+								</tr>
+
+								<tr th:if="${#lists.isEmpty(posts)}">
+									<td colspan="6" class="text-center py-5 text-muted">
+										<i class="fas fa-search fa-3x mb-3 opacity-25"></i>
+										<p>Không có bài viết phù hợp</p>
+									</td>
+								</tr>
+
+							</tbody>
+						</table>
+					</div>
+
+					<div th:replace="~{fragments/pagination :: pagination(pageData=${pageData}, baseUrl='/admin/manage-posts')}"></div>
+
+				</div>
+
+			</div>
+
+			<footer th:replace="~{fragments/footer :: footer}"></footer>
+
+		</div>
+	</div>
+
+	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

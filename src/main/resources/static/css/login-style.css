@@ -1,0 +1,152 @@
+/* Cấu hình chung */
+body, html {
+    height: 100%;
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Hình nền full màn hình */
+.bg-image {
+    background-image: url('/images/login-bg.jpg');
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    
+    /* Thay đổi để hỗ trợ cuộn trang nếu form dài */
+    min-height: 100vh; 
+    width: 100%;
+    
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    
+    /* Thêm padding để trên điện thoại form không dính sát lề */
+    padding: 20px; 
+    box-sizing: border-box; /* Quan trọng để padding không làm vỡ layout */
+}
+
+/* Thẻ Card Đăng nhập */
+.login-card {
+    background-color: rgba(255, 255, 255, 0.95); /* Nền trắng hơi trong suốt */
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1); /* Đổ bóng nhẹ */
+    padding: 40px;
+    width: 100%;
+    max-width: 450px; /* Độ rộng tối đa */
+    text-align: center;
+    margin: auto;
+}
+
+/* Logo & Tiêu đề */
+.login-title {
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 10px;
+}
+.login-subtitle {
+    color: #6c757d;
+    margin-bottom: 30px;
+    font-size: 14px;
+}
+
+/* Các nút Social Login (Google, Apple) */
+.btn-social {
+    border: 1px solid #ddd;
+    background-color: white;
+    color: #333;
+    font-weight: 500;
+    padding: 10px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+}
+.btn-social:hover {
+    background-color: #f8f9fa;
+    border-color: #ccc;
+}
+.btn-social img {
+    width: 20px;
+    margin-right: 10px;
+}
+
+/* Đường kẻ phân cách "OR" */
+.divider {
+    display: flex;
+    align-items: center;
+    text-align: center;
+    margin: 25px 0;
+    color: #adb5bd;
+    font-size: 13px;
+}
+.divider::before, .divider::after {
+    content: '';
+    flex: 1;
+    border-bottom: 1px solid #ddd;
+}
+.divider:not(:empty)::before { margin-right: .75em; }
+.divider:not(:empty)::after { margin-left: .75em; }
+
+/* Form input */
+.form-control {
+    border-radius: 10px;
+    padding: 12px 15px;
+    border: 1px solid #ddd;
+    background-color: #f8f9fa;
+}
+.form-control:focus {
+    box-shadow: none;
+    border-color: #20B970; /* Màu xanh chủ đạo khi focus */
+    background-color: white;
+}
+.form-label {
+    font-weight: 500;
+    font-size: 14px;
+    color: #555;
+    text-align: left;
+    display: block;
+    margin-bottom: 8px;
+}
+
+/* Nút Đăng nhập chính */
+.btn-login {
+    background-color: #20B970; /* Màu xanh chủ đạo */
+    border: none;
+    border-radius: 10px;
+    padding: 12px;
+    font-weight: bold;
+    font-size: 16px;
+    transition: all 0.3s;
+}
+.btn-login:hover {
+    background-color: #189e5f; /* Màu xanh đậm hơn khi hover */
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(32, 185, 112, 0.3);
+}
+
+/* Link phụ (Quên MK, Đăng ký) */
+.login-links {
+    margin-top: 20px;
+    font-size: 14px;
+}
+.login-links a {
+    color: #20B970;
+    text-decoration: none;
+    font-weight: 600;
+}
+.login-links a:hover {
+    text-decoration: underline;
+}
+
+/* Footer */
+.login-footer {
+    margin-top: 40px;
+    font-size: 12px;
+    color: #adb5bd;
+}
+.login-footer a {
+    color: #adb5bd;
+    text-decoration: none;
+    margin: 0 5px;
+}

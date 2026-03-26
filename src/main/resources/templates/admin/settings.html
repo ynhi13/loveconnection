@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Cài đặt hệ thống | Love Connection</title>
+    <meta charset="UTF-8">
+
+    <!-- Bootstrap & Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+    <!-- Global CSS -->
+    <link rel="stylesheet" th:href="@{/css/global.css}">
+</head>
+
+<body>
+
+<div id="wrapper">
+
+    <!-- SIDEBAR -->
+    <div th:replace="~{admin/fragments/sidebar :: sidebar('settings')}"></div>
+
+    <!-- PAGE CONTENT -->
+    <div id="page-content-wrapper">
+
+        <!-- HEADER -->
+        <div th:replace="~{fragments/header}"></div>
+
+        <div class="container-fluid">
+
+            <!-- TITLE -->
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2 class="fw-bold mb-0">Cài đặt hệ thống</h2>
+            </div>
+
+            <!-- SUCCESS MESSAGE -->
+            <div th:if="${success}"
+                 class="alert alert-success alert-dismissible fade show"
+                 role="alert">
+                <i class="fas fa-check-circle me-2"></i>
+                <span th:text="${success}"></span>
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+
+            <!-- CONFIG TABLE -->
+            <div class="card-box">
+
+                <div class="d-flex align-items-center mb-3 fw-bold">
+                    <i class="fas fa-sliders-h me-2 text-primary"></i>
+                    Danh sách tham số cấu hình
+                </div>
+
+                <form th:action="@{/admin/settings/save}" method="post">
+
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead class="table-light">
+                            <tr>
+                                <th width="35%">Mô tả cấu hình</th>
+                                <th width="45%">Giá trị</th>
+                                <th width="20%">Key</th>
+                            </tr>
+                            </thead>
+
+                            <tbody>
+                            <tr th:each="conf : ${configs}">
+                                <!-- DESCRIPTION -->
+                                <td class="fw-bold text-dark"
+                                    th:text="${conf.description}">
+                                    Mô tả
+                                </td>
+
+                                <!-- VALUE -->
+                                <td>
+                                    <input type="hidden"
+                                           name="keys"
+                                           th:value="${conf.configKey}">
+
+                                    <input type="text"
+                                           class="form-control"
+                                           name="values"
+                                           th:value="${conf.configValue}">
+                                </td>
+
+                                <!-- KEY -->
+                                <td>
+                                    <span class="badge bg-light text-dark border font-monospace"
+                                          th:text="${conf.configKey}">
+                                        key
+                                    </span>
+                                </td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- ACTION -->
+                    <div class="text-end mt-4 pt-3 border-top">
+                        <button type="submit"
+                                class="btn text-white px-4"
+                                style="background-color:#20B970;">
+                            <i class="fas fa-save me-2"></i>
+                            Lưu cấu hình
+                        </button>
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+        <!-- FOOTER -->
+        <div th:replace="~{fragments/footer}"></div>
+
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

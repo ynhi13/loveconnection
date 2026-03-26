@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<title>Cập nhật Yêu cầu | Love Connection</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+<link rel="stylesheet" th:href="@{/css/global.css}">
+</head>
+<body>
+	<div id="wrapper">
+		<div th:replace="~{operator/fragments/sidebar :: sidebar('requests')}"></div>
+		<div id="page-content-wrapper">
+			<div th:replace="~{fragments/header}"></div>
+
+			<div class="container-fluid">
+				<nav aria-label="breadcrumb" class="mb-4">
+					<ol class="breadcrumb">
+						<li class="breadcrumb-item">
+							<a th:href="@{/operator/requests}"
+							   class="text-decoration-none text-muted">Danh sách
+							</a>
+						</li>
+						<li class="breadcrumb-item active fw-bold" aria-current="page">Thông tin yêu cầu</li>
+					</ol>
+				</nav>
+
+				<div class="row justify-content-center">
+					<div class="col-lg-8">
+						<div class="card border-0 shadow-sm rounded-3">
+							<div class="card-header bg-white py-3">
+								<h4 class="fw-bold mb-0 text-success">
+									<i class="fas fa-edit me-2"></i>Nhập thông tin yêu cầu
+								</h4>
+							</div>
+							<div class="card-body p-4">
+								<form th:action="@{/operator/requests/save}" th:object="${request}" method="post">
+									<input type="hidden" th:field="*{requestId}">
+
+									<div class="row g-3">
+										<div class="col-12">
+											<label class="form-label fw-bold text-secondary">Tiêu đề yêu cầu 
+												<span class="text-danger">*</span>
+											</label> 
+											
+											<input type="text" class="form-control" th:field="*{title}"
+												   required placeholder="VD: Cần hỗ trợ gạo tại Xóm 2...">
+										</div>
+
+										<div class="col-md-6">
+											<label class="form-label fw-bold text-secondary">Người cần giúp 
+												<span class="text-danger">*</span>
+											</label> 
+											<select class="form-select" th:field="*{beneficiary}" required>
+												<option value="">-- Chọn người cần giúp --</option>
+												<option th:each="b : ${beneficiaries}" th:value="${b.id}" 
+														th:text="${b.fullName + ' - ' + b.phone}">
+												</option>
+											</select>
+											<div class="form-text">
+												<a th:href="@{/operator/beneficiaries/create}"
+												   target="_blank">Thêm mới người cần giúp?
+												</a>
+											</div>
+										</div>
+
+										<div class="col-md-6">
+											<label class="form-label fw-bold text-secondary">Trạng thái</label> 
+											<select class="form-select bg-light" disabled>
+												<option value="NEW" th:selected="${request.status == 'NEW'}">Mới (New)</option>
+												<option value="ASSIGNED" th:selected="${request.status == 'ASSIGNED'}">Đã nhận việc</option>
+												<option value="DONE" th:selected="${request.status == 'DONE'}">Hoàn thành</option>
+											</select>
+
+											<div class="form-text fst-italic text-muted">* Operator không có quyền thay đổi trạng thái.</div>
+										</div>
+
+										<div class="col-12">
+											<label class="form-label fw-bold text-secondary">Mô tả chi tiết</label>
+											<textarea class="form-control" th:field="*{description}"
+													  rows="5"
+													  placeholder="Chi tiết về vật phẩm cần hỗ trợ, tình trạng khẩn cấp...">
+											</textarea>
+										</div>
+
+										<div class="col-12 mt-4 text-end">
+											<a th:href="@{/operator/requests}"
+												class="btn btn-light border px-4 me-2">Hủy
+											</a>
+											<button type="submit" class="btn text-white px-4 fw-bold" style="background-color: #20B970;">
+												<i class="fas fa-save me-2"></i>Lưu lại
+											</button>
+										</div>
+									</div>
+								</form>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div th:replace="~{fragments/footer}"></div>
+		</div>
+	</div>
+	<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+	<script
+		src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+	<script th:src="@{/js/main.js}"></script>
+</body>
+</html>

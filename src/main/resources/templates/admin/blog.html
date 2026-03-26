@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/header :: head}"></head>
+
+<body>
+
+	<div id="wrapper">
+
+		<div id="sidebar-wrapper">
+			<div th:replace="~{admin/fragments/sidebar :: sidebar(activePage='blog')}"></div>
+		</div>
+
+		<div id="page-content-wrapper">
+
+			<div th:replace="~{fragments/header :: header}"></div>
+
+			<div class="container-fluid py-4">
+				<div class="row justify-content-center">
+					<div class="col-lg-8">
+
+						<div class="card shadow-sm mb-4 border-success">
+							<div class="card-body">
+								<div class="d-flex">
+									<div class="me-3">
+										<a th:href="@{'/admin/blog/profile/' + ${myInfo.userId}}">
+											<img th:src="@{'/images/avatars/' + ${myInfo.avatar}}"
+												 onerror="this.src='/images/default-avatar.jpg'"
+												 class="rounded-circle"
+												 style="width: 50px; height: 50px; object-fit: cover;">
+										</a>
+									</div>
+									<div class="w-100">
+										<h6 class="fw-bold mb-2" style="color: var(--primary-color);">
+											<i class="fas fa-bullhorn me-2"></i>Chia sẻ hoạt động cộng đồng
+										</h6>
+										<form th:action="@{/admin/blog/create}" method="post"
+											  enctype="multipart/form-data">
+											<textarea name="content" class="form-control bg-light mb-2"
+													  rows="3"
+													  placeholder="Viết thông báo hoặc chia sẻ tin tức..."
+													  required>
+											</textarea>
+											
+											<div id="create-post-preview" class="d-flex flex-wrap gap-2 mb-2 d-none"> </div>
+
+											<div class="d-flex justify-content-between align-items-center">
+												<label class="btn btn-sm rounded-pill cursor-pointer"
+													   style="background-color: var(--warning-light-bg); color: var(--warning-custom); border: none; cursor: pointer;">
+													<i class="fas fa-images me-1"></i> Thêm ảnh/Album 
+													<input type="file" name="imageFiles" accept="image/*" multiple hidden
+														   onchange="previewCreatePostImages(this)">
+												</label> 
+												<span id="fileNameDisplay" class="small text-muted ms-2"></span>
+
+												<button type="submit" class="btn btn-custom-primary px-4 rounded-pill">
+													Đăng ngay <i class="fas fa-paper-plane ms-1"></i>
+												</button>
+
+											</div>
+										</form>
+									</div>
+								</div>
+							</div>
+						</div>
+
+						<div th:if="${successMessage}" class="alert alert-success alert-dismissible fade show">
+							<i class="fas fa-check-circle me-2"></i> 
+							<span th:text="${successMessage}"></span>
+							<button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+						</div>
+						<div th:if="${errorMessage}" class="alert alert-danger alert-dismissible fade show">
+							<i class="fas fa-exclamation-circle me-2"></i> 
+							<span th:text="${errorMessage}"></span>
+							<button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+						</div>
+
+						<div th:each="post : ${posts}" class="card shadow-sm mb-4">
+
+							<div class="card-header bg-white border-0 pt-3 pb-0">
+								<div class="d-flex justify-content-between align-items-center">
+									<div class="d-flex align-items-center">
+										<div class="me-2">
+											<a th:href="@{'/admin/blog/profile/' + ${post.author.userId}}">
+												<img th:src="@{'/images/avatars/' + ${post.author.avatar}}"
+													 onerror="this.src='/images/default-avatar.jpg'"
+													 class="rounded-circle border"
+													 style="width: 42px; height: 42px; object-fit: cover;">
+											</a>
+										</div>
+										<div>
+											<h6 class="mb-0 fw-bold">
+												<span th:text="${post.author.fullName}">Tên</span> 
+												<span th:if="${post.author.role == 'ADMIN'}"
+													  class="badge badge-soft-success bg-opacity-10 ms-1"
+													  style="font-size: 0.65rem;"> <i
+													  class="fas fa-check-circle"></i> QUẢN TRỊ VIÊN
+												</span>
+											</h6>
+											<small th:text="${#temporals.format(post.createdAt, 'dd/MM/yyyy')} + ' lúc ' + ${#temporals.format(post.createdAt, 'HH:mm')}"></small>
+											<span th:if="${!post.active}" class="badge bg-danger ms-2">Đang bị ẩn</span>
+										</div>
+									</div>
+
+									<div class="dropdown">
+										<button class="btn btn-link text-muted p-0"
+												data-bs-toggle="dropdown">
+											<i class="fas fa-ellipsis-h fa-lg"></i>
+										</button>
+										<ul class="dropdown-menu dropdown-menu-end shadow">
+
+											<li th:if="${post.author.userId == myInfo.userId}">
+												<a class="dropdown-item" href="#" data-bs-toggle="modal"
+													th:data-bs-target="'#editPostModal-' + ${post.id}"> 
+													<i class="fas fa-edit me-2 text-primary"></i> Chỉnh sửa
+												</a>
+											</li>
+
+											<li>
+												<a class="dropdown-item text-danger"
+													th:href="@{'/admin/blog/delete/' + ${post.id}}"
+													onclick="return confirm('CẢNH BÁO: Bạn có chắc muốn xóa vĩnh viễn bài viết này khỏi Newsfeed?')">
+													<i class="fas fa-trash-alt me-2"></i> Xóa bài viết
+												</a>
+											</li>
+
+											<li th:if="${post.author.userId != myInfo.userId}">
+												<div class="dropdown-divider"></div> 
+												<a class="dropdown-item"
+													th:classappend="${post.active ? 'text-warning' : 'text-success'}"
+													th:href="@{'/admin/blog/lock/' + ${post.id}}"
+													onclick="return confirm('Thay đổi trạng thái hiển thị của bài viết này?')">
+													<i th:class="${post.active ? 'fas fa-eye-slash me-2' : 'fas fa-eye me-2'}"></i>
+													<span th:text="${post.active ? 'Ẩn bài viết' : 'Hiển thị lại'}"></span>
+												</a>
+											</li>
+										</ul>
+									</div>
+								</div>
+							</div>
+
+							<div class="card-body">
+								<p class="card-text mb-3"
+									style="white-space: pre-wrap; font-size: 0.95rem;"
+									th:text="${post.content}"></p>
+
+								<div th:if="${post.images != null and !post.images.empty}" class="mt-2 bg-light rounded overflow-hidden">
+									<div th:if="${post.images.size() == 1}">
+										<img th:src="@{'/uploads/posts/' + ${post.images[0].imageUrl}}"
+											class="img-fluid w-100"
+											style="max-height: 500px; object-fit: contain; background-color: #f0f2f5;">
+									</div>
+
+									<div th:if="${post.images.size() > 1}"
+										th:id="'carouselAdmin-' + ${post.id}" class="carousel slide"
+										data-bs-ride="carousel">
+										<div class="carousel-inner">
+											<div th:each="img, iter : ${post.images}"
+												class="carousel-item"
+												th:classappend="${iter.index == 0} ? 'active'">
+												<img th:src="@{'/uploads/posts/' + ${img.imageUrl}}"
+													class="d-block w-100"
+													style="height: 400px; object-fit: contain; background-color: #000;">
+											</div>
+										</div>
+										<button class="carousel-control-prev" type="button"
+												th:data-bs-target="'#carouselAdmin-' + ${post.id}"
+												data-bs-slide="prev">
+											<span class="carousel-control-prev-icon" aria-hidden="true"></span>
+										</button>
+										<button class="carousel-control-next" type="button"
+												th:data-bs-target="'#carouselAdmin-' + ${post.id}"
+												data-bs-slide="next">
+											<span class="carousel-control-next-icon" aria-hidden="true"></span>
+										</button>
+									</div>
+								</div>
+
+								<div th:if="${(post.images == null or post.images.empty) and post.image != null and post.image != ''}" class="mt-2">
+									<img th:src="@{'/uploads/posts/' + ${post.image}}"
+										class="img-fluid rounded w-100"
+										style="max-height: 500px; object-fit: contain; background-color: #f0f2f5;">
+								</div>
+							</div>
+							<div class="card-footer bg-white border-top-0 pt-0 pb-3">
+								<hr class="mt-0 mb-2">
+								<div class="d-flex align-items-center justify-content-between">
+									<div class="d-flex align-items-center gap-3">
+
+										<form th:action="@{'/admin/blog/like/' + ${post.id}}" method="post" class="d-inline">
+											<button type="submit" class="btn btn-link text-decoration-none p-0 d-flex align-items-center"
+													th:classappend="${post.isLikedBy(myInfo)} ? 'text-danger fw-bold' : 'text-muted'">
+												<i th:class="${post.isLikedBy(myInfo)} ? 'fas fa-heart fa-lg me-1' : 'far fa-heart fa-lg me-1'"></i>
+												<span th:text="${post.isLikedBy(myInfo) ? 'Đã thích' : 'Thích'}"></span>
+											</button>
+										</form>
+
+										<a href="#" class="text-decoration-none text-muted small"
+											data-bs-toggle="modal"
+											th:data-bs-target="'#likesModalAdmin-' + ${post.id}"> <span
+											class="fw-bold text-dark" th:text="${post.getLikeCount()}">0</span> lượt thích
+										</a>
+
+										<button class="btn btn-link text-secondary text-decoration-none p-0 d-flex align-items-center"
+												type="button" data-bs-toggle="collapse"
+												th:data-bs-target="'#collapseComments-' + ${post.id}">
+											<i class="far fa-comment fa-lg me-1"></i> Bình luận (<span th:text="${post.comments.size()}">0</span>)
+										</button>
+									</div>
+								</div>
+
+								<div class="modal fade" th:id="'likesModalAdmin-' + ${post.id}" tabindex="-1" aria-hidden="true">
+									<div class="modal-dialog modal-dialog-centered modal-sm">
+										<div class="modal-content">
+											<div class="modal-header py-2">
+												<h6 class="modal-title fw-bold">Người đã thích</h6>
+												<button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+											</div>
+											<div class="modal-body p-0" style="max-height: 300px; overflow-y: auto;">
+												<ul class="list-group list-group-flush">
+													<li class="list-group-item d-flex align-items-center border-0 py-2"
+														th:each="like : ${post.likes}">
+														<a th:href="@{'/admin/blog/profile/' + ${like.user.userId}}"
+															class="d-flex align-items-center text-decoration-none text-dark">
+															
+															<img th:src="@{'/images/avatars/' + ${like.user.avatar}}"
+															onerror="this.src='/images/default-avatar.jpg'"
+															class="rounded-circle me-2 border"
+															style="width: 30px; height: 30px; object-fit: cover;">
+															
+															<span class="small fw-semibold" th:text="${like.user.fullName}"></span>
+														</a>
+													</li>
+													<li th:if="${post.likes.empty}"
+														class="list-group-item text-center text-muted small py-3">
+														Chưa có lượt thích nào.
+													</li>
+												</ul>
+											</div>
+										</div>
+									</div>
+								</div>
+
+								<div class="collapse mt-3"
+									th:id="'collapseComments-' + ${post.id}"
+									th:classappend="${!post.comments.isEmpty()} ? 'show'">
+									<div class="card card-body border-0 p-3" style="background-color: #f0f2f5; border-radius: 15px;">
+
+										<div th:if="${!post.comments.isEmpty()}" class="mb-3">
+											<div th:each="comment : ${post.comments}" class="d-flex mb-3">
+												<a th:href="@{'/admin/blog/profile/' + ${comment.user.userId}}">
+													<img th:src="@{'/images/avatars/' + ${comment.user.avatar}}"
+														onerror="this.src='/images/default-avatar.jpg'"
+														class="rounded-circle me-2 border"
+														style="width: 32px; height: 32px;">
+												</a>
+												<div class="bg-white p-2 px-3 rounded-4 w-100 shadow-sm position-relative">
+													<div class="d-flex justify-content-between">
+														<strong class="small text-dark" th:text="${comment.user.fullName}">Name</strong>
+
+														<div class="d-flex align-items-center">
+															<small class="text-muted me-2" style="font-size: 0.7rem;"
+																   th:text="${#temporals.format(comment.createdAt, 'dd/MM HH:mm')}">
+															</small>
+
+															<a th:href="@{'/admin/blog/comment/delete/' + ${comment.id}}"
+																class="text-danger small text-decoration-none"
+																onclick="return confirm('Xóa bình luận này?')"
+																title="Xóa bình luận"> 
+																<i class="fas fa-times"></i>
+															</a>
+														</div>
+													</div>
+													<p class="mb-0 small text-secondary"
+														style="word-wrap: break-word;"
+														th:text="${comment.content}"></p>
+												</div>
+											</div>
+										</div>
+
+										<form th:action="@{'/admin/blog/comment/' + ${post.id}}"
+											  method="post" class="d-flex align-items-center">
+											<img th:src="@{'/images/avatars/' + ${myInfo.avatar}}"
+												onerror="this.src='/images/default-avatar.jpg'"
+												class="rounded-circle me-2"
+												style="width: 32px; height: 32px;">
+											<div class="input-group">
+												<input type="text" name="content"
+													class="form-control form-control-sm rounded-start-pill border-0"
+													placeholder="Viết bình luận công khai..." required>
+												<button
+													class="btn btn-custom-primary btn-sm rounded-end-pill px-3"
+													type="submit">
+													<i class="fas fa-paper-plane"></i>
+												</button>
+											</div>
+										</form>
+									</div>
+								</div>
+							</div>
+
+							<div th:if="${post.author.userId == myInfo.userId}"
+								class="modal fade" th:id="'editPostModal-' + ${post.id}"
+								tabindex="-1" data-bs-backdrop="static">
+
+								<div class="modal-dialog modal-xl modal-dialog-centered">
+									<div class="modal-content border-0 shadow-lg">
+										<form th:action="@{/admin/blog/update}" method="post" enctype="multipart/form-data">
+
+											<div class="modal-header border-bottom-0 pb-0">
+												<h5 class="modal-title fw-bold"
+													style="color: var(--primary-color);">
+													<i class="fas fa-pen-fancy me-2"></i>Chỉnh sửa bài viết
+												</h5>
+												<button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+											</div>
+
+											<div class="modal-body pt-2">
+												<input type="hidden" name="id" th:value="${post.id}">
+
+												<div class="row h-100 g-4">
+													<div class="col-lg-7 d-flex flex-column">
+														<label class="form-label fw-bold text-dark mb-2">Nội dung</label>
+														<div class="flex-grow-1">
+															<textarea name="content"
+																class="form-control bg-light border-0 h-100 p-3"
+																style="resize: none; font-size: 1rem; border-radius: 12px; min-height: 300px;"
+																placeholder="Nội dung bài viết..." required
+																th:text="${post.content}">
+															</textarea>
+														</div>
+													</div>
+
+													<div class="col-lg-5">
+														<div class="card border-0 h-100" style="background-color: #fff; border-radius: 12px;">
+															<div class="card-body px-0">
+																<label class="form-label fw-bold text-dark mb-2">Hình ảnh đính kèm</label>
+
+																<div th:id="'currentImages-' + ${post.id}" class="mb-3 position-relative">
+																	<div class="d-flex justify-content-between align-items-center mb-2">
+																		<small class="text-muted">Ảnh hiện tại:</small> 
+																		<span class="badge bg-light text-secondary border rounded-pill"
+																			th:if="${post.images != null}"
+																			th:text="${post.images.size() + ' ảnh'}">
+																		</span>
+																	</div>
+
+																	<div th:if="${post.images != null and !post.images.empty}"
+																		class="img-preview-container p-2 rounded border bg-white">
+																		<div th:each="img : ${post.images}">
+																			<img th:src="@{'/uploads/posts/' + ${img.imageUrl}}"
+																				class="img-preview-item">
+																		</div>
+																	</div>
+
+																	<div th:if="${post.images == null or post.images.empty}"
+																		class="text-center py-3 text-muted small border rounded bg-light border-dashed">
+																		Bài viết chưa có ảnh nào
+																	</div>
+																</div>
+
+																<div class="mb-3">
+																	<label class="upload-zone-dashed w-100"> 
+																		<i class="fas fa-cloud-upload-alt"></i> 
+																		<span class="fw-semibold">Tải ảnh mới lên</span> 
+																		<span class="small text-muted fw-normal mt-1" style="font-size: 0.8rem;">(JPG, PNG, GIF)</span> 
+																		<input type="file" name="imageFiles" accept="image/*" multiple hidden
+																				th:onchange="|previewImages(this, '${post.id}')|">
+																	</label>
+																</div>
+
+																<div class="d-flex align-items-start p-2 rounded" style="background-color: var(--warning-light-bg);">
+																	<i class="fas fa-exclamation-triangle mt-1 me-2"
+																		style="color: var(--warning-custom);">
+																	</i> 
+																	<small style="color: #666; font-size: 0.85rem; line-height: 1.4;">
+																		<span class="fw-bold" style="color: var(--warning-custom);">Lưu ý:</span>
+																		Nếu chọn ảnh mới, toàn bộ ảnh cũ phía trên sẽ bị xóa vĩnh viễn.
+																	</small>
+																</div>
+
+																<div th:id="'newImagesPreview-' + ${post.id}" class="img-preview-container d-none mt-3"></div>
+															</div>
+														</div>
+													</div>
+												</div>
+											</div>
+
+											<div class="modal-footer border-top-0 pt-0 pb-4 pe-4">
+												<button type="button" class="btn btn-light rounded-pill px-4 fw-bold text-secondary"
+														data-bs-dismiss="modal">Hủy bỏ</button>
+												<button type="submit" class="btn btn-custom-primary rounded-pill px-5 shadow-sm">
+													<i class="fas fa-save me-2"></i>Lưu thay đổi
+												</button>
+											</div>
+										</form>
+									</div>
+								</div>
+							</div>
+
+						</div>
+						<div th:if="${posts.isEmpty()}" class="text-center py-5 text-muted">
+							<i class="fas fa-newspaper fa-3x mb-3 opacity-25"></i>
+							<p>Chưa có bài viết nào trên bản tin.</p>
+						</div>
+
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+	<script>
+	// 1. Hàm xem trước ảnh cho Form Đăng bài mới
+	function previewCreatePostImages(input) {
+		const previewContainer = document.getElementById('create-post-preview');
+		const fileNameDisplay = document.getElementById('fileNameDisplay');
+		
+		previewContainer.innerHTML = '';
+
+		if (input.files && input.files.length > 0) {
+			previewContainer.classList.remove('d-none');
+			if(fileNameDisplay) fileNameDisplay.innerText = input.files.length + ' ảnh đã chọn';
+
+			Array.from(input.files).forEach(file => {
+				const reader = new FileReader();
+				reader.onload = function(e) {
+					const img = document.createElement('img');
+					img.src = e.target.result;
+					img.className = 'rounded border shadow-sm';
+					img.style.width = '80px';
+					img.style.height = '80px';
+					img.style.objectFit = 'cover';
+					
+					previewContainer.appendChild(img);
+				}
+				reader.readAsDataURL(file);
+			});
+		} else {
+			previewContainer.classList.add('d-none');
+			if(fileNameDisplay) fileNameDisplay.innerText = '';
+		}
+	}
+
+    // 2. Hàm xử lý preview ảnh khi chọn file trong Modal Edit
+    function previewImages(input, postId) {
+        const previewContainer = document.getElementById('newImagesPreview-' + postId);
+        const currentImagesContainer = document.getElementById('currentImages-' + postId);
+        
+        previewContainer.innerHTML = '';
+        
+        if (input.files && input.files.length > 0) {
+            previewContainer.classList.remove('d-none');
+            
+            if(currentImagesContainer) {
+                currentImagesContainer.classList.add('old-images-overlay');
+            }
+
+            Array.from(input.files).forEach(file => {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const img = document.createElement('img');
+                    img.src = e.target.result;
+                    img.classList.add('img-preview-item'); 
+                    img.title = file.name;
+                    previewContainer.appendChild(img);
+                }
+                reader.readAsDataURL(file);
+            });
+        } else {
+            previewContainer.classList.add('d-none');
+            
+            if(currentImagesContainer) {
+                currentImagesContainer.classList.remove('old-images-overlay');
+            }
+        }
+    }
+</script>
+</body>
+</html>

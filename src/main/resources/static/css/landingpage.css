@@ -1,0 +1,338 @@
+/* file: src/main/resources/static/css/landingpage.css */
+
+/* ============================================================
+   1. PHẦN GỐC (GIỮ NGUYÊN NHƯ CŨ)
+   ============================================================ */
+:root {
+    --primary-green: #20B970;
+    --accent-orange: #FF7B38;
+    --dark-text: #2C3E50;
+    --light-bg: #F8F9FA;
+}
+
+body {
+    font-family: 'Open Sans', sans-serif;
+    color: #555;
+    /* Đã xóa background-color xám, trả lại nền mặc định */
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', serif;
+    color: var(--dark-text);
+}
+
+/* === BUTTONS === */
+.btn-custom-green {
+    background-color: var(--primary-green);
+    color: white;
+    border-radius: 30px;
+    padding: 10px 30px;
+    font-weight: 600;
+    border: none;
+    transition: 0.3s;
+    text-decoration: none;
+}
+
+.btn-custom-green:hover {
+    background-color: #18965a;
+    color: white;
+    transform: translateY(-2px);
+}
+
+.btn-custom-orange {
+    background-color: var(--accent-orange);
+    color: white;
+    border-radius: 30px;
+    padding: 10px 30px;
+    font-weight: 600;
+    border: none;
+    transition: 0.3s;
+    text-decoration: none;
+}
+
+.btn-custom-orange:hover {
+    background-color: #e5621e;
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* === NAVBAR === */
+.navbar-brand {
+    font-family: 'Playfair Display', serif;
+    font-weight: 800;
+    font-size: 1.5rem;
+    color: var(--primary-green) !important;
+    display: flex;
+    align-items: center;
+}
+
+.navbar-logo {
+    height: 50px;
+    width: auto;
+    object-fit: contain;
+}
+
+.nav-link {
+    font-weight: 600;
+    color: var(--dark-text) !important;
+    margin-left: 15px;
+}
+
+
+/* === HERO SECTION === */
+.hero-section {
+    padding: 80px 0;
+    background-color: #fff;
+    overflow: hidden;
+}
+
+.hero-title {
+    font-size: 3.5rem;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.hero-img-container {
+    position: relative;
+}
+
+.hero-img {
+    border-radius: 200px 200px 0 200px;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    box-shadow: 20px 20px 0px rgba(32, 185, 112, 0.1);
+}
+
+/* === ICONS SECTION === */
+.feature-box {
+    text-align: center;
+    padding: 30px 15px;
+    transition: 0.3s;
+}
+
+.feature-box:hover {
+    transform: translateY(-5px);
+}
+
+.icon-circle {
+    width: 80px;
+    height: 80px;
+    background-color: rgba(32, 185, 112, 0.1);
+    color: var(--primary-green);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    margin: 0 auto 20px;
+}
+
+/* === CAMPAIGNS === */
+.campaign-card {
+    border: none;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    transition: 0.3s;
+}
+
+.campaign-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+.campaign-img {
+    height: 220px;
+    object-fit: cover;
+    width: 100%;
+    position: relative;
+}
+
+.campaign-badge {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: var(--accent-orange);
+    color: white;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: bold;
+}
+
+.progress {
+    height: 8px;
+    border-radius: 5px;
+    margin: 15px 0;
+    background-color: #eee;
+}
+
+.progress-bar {
+    background-color: var(--primary-green);
+}
+
+/* === STATS === */
+.stats-section {
+    background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+    url('https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?ixlib=rb-1.2.1&auto=format&fit=crop&w=1920&q=80');
+    background-size: cover;
+    background-attachment: fixed;
+    padding: 80px 0;
+    color: white;
+}
+
+.stat-number {
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--accent-orange);
+    font-family: 'Playfair Display', serif;
+}
+
+/* === CONTACT FORM === */
+.contact-section {
+    padding: 80px 0;
+    background-color: var(--light-bg);
+    position: relative;
+}
+
+.contact-box {
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+}
+
+.form-control {
+    border-radius: 10px;
+    padding: 12px;
+    border: 1px solid #eee;
+    background-color: #fcfcfc;
+}
+
+.form-control:focus {
+    border-color: var(--primary-green);
+    box-shadow: none;
+}
+
+/* === FOOTER === */
+footer {
+    background-color: #1a1a1a;
+    color: #aaa;
+    padding: 70px 0 30px;
+}
+
+.footer-title {
+    color: white;
+    margin-bottom: 25px;
+    font-size: 1.2rem;
+}
+
+.footer-link {
+    color: #aaa;
+    text-decoration: none;
+    margin-bottom: 10px;
+    display: block;
+    transition: 0.3s;
+}
+
+.footer-link:hover {
+    color: var(--primary-green);
+    padding-left: 5px;
+}
+
+.newsletter-input {
+    border-radius: 30px 0 0 30px;
+    border: none;
+    padding-left: 20px;
+}
+
+.newsletter-btn-link {
+    border-radius: 0 30px 30px 0;
+    background-color: var(--accent-orange);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.newsletter-btn-link:hover {
+    background-color: #e5621e;
+    color: white;
+}
+
+/* ============================================================
+   2. BỔ SUNG CSS CHO TRANG BLOG (KHÔNG ẢNH HƯỞNG TRANG CHỦ)
+   ============================================================ */
+
+/* Post Card */
+.post-card {
+    background: white;
+    border-radius: 8px;
+    /* Thêm viền nhẹ để nổi bật nếu nền trang là màu trắng */
+    border: 1px solid #eee; 
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    margin-bottom: 20px;
+}
+
+/* Avatar */
+.avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-right: 10px;
+}
+
+/* Nút hành động (Like/Comment) */
+.action-btn {
+    background: none;
+    border: none;
+    font-weight: 600;
+    color: #65676b;
+    padding: 6px 0;
+    width: 33%;
+    border-radius: 4px;
+    transition: 0.2s;
+    text-decoration: none;
+    display: inline-block;
+    text-align: center;
+    cursor: pointer;
+}
+
+.action-btn:hover {
+    background-color: #f2f2f2;
+}
+
+.action-btn.liked {
+    color: #e41e3f; /* Màu đỏ khi like */
+}
+
+/* Bình luận */
+.comment-input {
+    width: 100%;
+    border-radius: 20px;
+    background-color: #f0f2f5; /* Giữ màu nền xám cho ô nhập liệu */
+    border: none;
+    padding: 8px 12px;
+    font-size: 15px;
+    outline: none;
+}
+
+.comment-bubble {
+    background-color: #f0f2f5; /* Giữ màu nền xám cho bong bóng chat */
+    padding: 8px 12px;
+    border-radius: 18px;
+    margin-left: 8px;
+}
+
+.comment-author {
+    font-weight: 600;
+    font-size: 13px;
+    color: var(--dark-text);
+    text-decoration: none;
+    display: block;
+}

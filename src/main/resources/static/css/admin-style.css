@@ -1,0 +1,325 @@
+/* 1. BẢNG MÀU LIGHT MODE (SÁNG) */
+:root {
+	--primary-green: #20B970; /* Xanh chủ đạo */
+	--bg-body: #f4f6f9;
+	/* Nền tổng thể: Xám cực nhạt (tránh mỏi mắt so với trắng tinh) */
+	--bg-white: #ffffff; /* Nền thẻ, sidebar: Trắng tinh */
+	--text-dark: #2c3e50; /* Chữ chính: Đen xanh */
+	--text-grey: #6c757d; /* Chữ phụ: Xám */
+	--border-color: #e9ecef; /* Đường viền mờ */
+	--accent-orange: #FF7B38;
+}
+
+body {
+	background-color: var(--bg-body);
+	font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+	color: var(--text-grey);
+	overflow-x: hidden;
+}
+
+/* 2. SIDEBAR (MENU TRÁI) */
+.sidebar {
+	background-color: var(--bg-white);
+	min-height: 100vh;
+	border-right: 1px solid var(--border-color);
+	box-shadow: 2px 0 10px rgba(0, 0, 0, 0.02);
+	/* Đổ bóng nhẹ cho tách biệt */
+	padding-top: 0;
+}
+
+.brand-wrapper {
+	padding: 20px;
+	border-bottom: 1px solid var(--border-color);
+	margin-bottom: 20px;
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+
+.brand-logo {
+	width: 35px;
+	height: 35px;
+	background: var(--primary-green);
+	border-radius: 8px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	color: white;
+	font-size: 18px;
+}
+
+.brand-name {
+	color: var(--text-dark);
+	font-size: 18px;
+	font-weight: 700;
+	letter-spacing: 0.5px;
+	margin: 0;
+}
+
+.sidebar .nav-link {
+	color: var(--text-dark);
+	padding: 12px 25px;
+	font-weight: 500;
+	margin-bottom: 5px;
+	transition: all 0.2s;
+	border-left: 4px solid transparent;
+}
+
+.sidebar .nav-link:hover, .sidebar .nav-link.active {
+	background-color: rgba(32, 185, 112, 0.08);
+	color: var(--primary-green);
+	border-left-color: var(--primary-green);
+}
+
+.sidebar .nav-link i {
+	width: 25px;
+	color: #adb5bd; /* Icon màu nhạt */
+}
+
+.sidebar .nav-link:hover i, .sidebar .nav-link.active i {
+	color: var(--primary-green);
+}
+
+/* 3. MAIN CONTENT */
+.main-content {
+	padding: 30px;
+}
+
+/* Header Profile */
+.top-header {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	margin-bottom: 30px;
+}
+
+.page-title {
+	font-size: 24px;
+	font-weight: bold;
+	color: var(--text-dark);
+	margin: 0;
+}
+
+/* Dropdown Profile */
+.user-dropdown .dropdown-toggle {
+	display: flex;
+	align-items: center;
+	background: white;
+	padding: 5px 15px;
+	border-radius: 30px;
+	border: 1px solid var(--border-color);
+	text-decoration: none;
+	color: var(--text-dark);
+	transition: 0.3s;
+}
+
+.user-dropdown .dropdown-toggle:hover {
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.user-avatar {
+	width: 35px;
+	height: 35px;
+	background-color: var(--primary-green);
+	color: white;
+	border-radius: 50%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-weight: bold;
+	margin-right: 10px;
+}
+
+/* 4. STATS CARDS */
+.stat-card {
+	background-color: var(--bg-white);
+	border-radius: 12px;
+	padding: 25px;
+	border: none;
+	box-shadow: 0 2px 15px rgba(0, 0, 0, 0.03); /* Bóng nhẹ */
+	transition: transform 0.2s;
+	position: relative;
+	overflow: hidden;
+}
+
+.stat-card:hover {
+	transform: translateY(-5px);
+}
+
+.stat-title {
+	font-size: 13px;
+	font-weight: 600;
+	text-transform: uppercase;
+	color: #adb5bd;
+	margin-bottom: 10px;
+}
+
+.stat-value {
+	font-size: 28px;
+	font-weight: 700;
+	color: var(--text-dark);
+}
+
+.stat-icon-bg {
+	position: absolute;
+	right: 20px;
+	top: 20px;
+	font-size: 40px;
+	opacity: 0.08; /* Làm mờ icon nền */
+}
+
+/* Màu riêng (chỉ tô màu icon và text value) */
+.text-green {
+	color: var(--primary-green) !important;
+}
+
+.text-orange {
+	color: var(--accent-orange) !important;
+}
+
+.text-blue {
+	color: #38b6ff !important;
+}
+
+/* 5. BOX CONTENT (Table & Chart) */
+.content-box {
+	background-color: var(--bg-white);
+	border-radius: 12px;
+	padding: 25px;
+	box-shadow: 0 2px 15px rgba(0, 0, 0, 0.03);
+	margin-bottom: 30px;
+	height: 100%;
+}
+
+.box-header {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	margin-bottom: 20px;
+	border-bottom: 1px solid var(--border-color);
+	padding-bottom: 15px;
+}
+
+.box-title {
+	font-size: 18px;
+	font-weight: 700;
+	color: var(--text-dark);
+}
+
+/* Table */
+.table-custom th {
+	background-color: #f8f9fa;
+	color: var(--text-dark);
+	font-weight: 600;
+	border-bottom: 2px solid var(--border-color);
+	padding: 12px;
+}
+
+.table-custom td {
+	padding: 12px;
+	color: var(--text-dark);
+	border-bottom: 1px solid var(--border-color);
+	vertical-align: middle;
+}
+
+.badge-status {
+	padding: 6px 12px;
+	border-radius: 20px;
+	font-size: 12px;
+	font-weight: 600;
+}
+
+.bg-light-green {
+	background: rgba(32, 185, 112, 0.15);
+	color: var(--primary-green);
+}
+
+.bg-light-orange {
+	background: rgba(255, 123, 56, 0.15);
+	color: var(--accent-orange);
+}
+
+.bg-light-blue {
+	background: rgba(56, 182, 255, 0.15);
+	color: #38b6ff;
+}
+
+/* =========================================
+   STYLE CHO TRANG QUẢN LÝ USER (Manage Users)
+   ========================================= */
+
+/* 1. Avatar tròn trong bảng */
+.user-avatar-table {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    background-color: #e9ecef; /* Màu nền xám nếu chưa có ảnh */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    color: #555;
+    font-size: 16px;
+    border: 1px solid #dee2e6;
+}
+
+/* 2. Nút hành động nhỏ (Sửa, Xóa, Khóa) */
+.action-btn {
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+    transition: all 0.2s ease;
+}
+
+.action-btn:hover {
+    transform: translateY(-2px); /* Hiệu ứng bay lên nhẹ khi di chuột */
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+/* 3. Khung tìm kiếm */
+.search-box {
+    max-width: 400px;
+    width: 100%;
+}
+
+/* 4. Badge trạng thái (Tinh chỉnh thêm cho đẹp) */
+.badge-role {
+    padding: 8px 12px;
+    border-radius: 50rem; /* Bo tròn như viên thuốc */
+    font-weight: 500;
+}
+
+/* CSS cho Avatar */
+.avatar-circle {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    background-color: #6c757d; /* Màu xám mặc định */
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    text-transform: uppercase;
+    font-size: 14px;
+    margin-right: 8px;
+}
+
+/* Màu riêng cho từng vai trò */
+.bg-operator { background-color: #0d6efd; } /* Xanh dương cho Operator */
+.bg-volunteer { background-color: #198754; } /* Xanh lá cho Volunteer */
+.bg-beneficiary { background-color: #ffc107; color: #000; } /* Vàng cho người thụ hưởng */
+
+.avatar-img {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-right: 8px;
+    border: 1px solid #dee2e6;
+}

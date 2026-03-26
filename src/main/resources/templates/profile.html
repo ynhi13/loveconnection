@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/header :: head}"></head>
+
+<body>
+
+	<div id="wrapper">
+
+
+		<div th:replace="~{${sidebarFragment} :: sidebar('profile')}"></div>
+
+		<div id="page-content-wrapper">
+
+			<div th:replace="~{fragments/header :: header}"></div>
+
+			<div class="container-fluid">
+
+				<div class="mb-4">
+					<h2 class="fw-bold mb-0">Hồ sơ cá nhân</h2>
+				</div>
+
+				<div th:if="${successMessage}" class="alert alert-success">
+					<i class="fas fa-check-circle me-2"></i> 
+					<span th:text="${successMessage}"></span>
+				</div>
+
+				<div th:if="${errorMessage}" class="alert alert-danger">
+					<i class="fas fa-exclamation-circle me-2"></i> 
+					<span th:text="${errorMessage}"></span>
+				</div>
+
+				<div class="row g-4">
+
+					<div class="col-lg-4">
+						<div class="card-box text-center">
+
+							<form th:action="@{/profile/update-avatar}" method="post"
+								enctype="multipart/form-data">
+
+								<div class="position-relative d-inline-block mb-3">
+
+									<img th:if="${myInfo.avatar == null or #strings.isEmpty(myInfo.avatar)
+                         						or myInfo.avatar == 'default-avatar.jpg'
+                         						or myInfo.avatar == 'default-avatar.png'}"
+										th:src="@{/images/default-avatar.jpg}"
+										class="profile-avatar-lg shadow-sm" alt="Avatar mặc định">
+
+									<img th:unless="${myInfo.avatar == null or #strings.isEmpty(myInfo.avatar)
+                            						or myInfo.avatar == 'default-avatar.jpg'
+                            						or myInfo.avatar == 'default-avatar.png'}"
+										th:src="@{'/images/avatars/' + ${myInfo.avatar}}"
+										class="profile-avatar-lg shadow-sm" alt="Avatar cá nhân"
+										onerror="this.onerror=null;this.src='/images/default-avatar.jpg';">
+
+									<label class="btn-upload-icon"> <i
+										class="fas fa-camera"></i> <input type="file"
+										name="avatarFile" accept="image/*" hidden
+										onchange="this.form.submit()">
+									</label>
+								</div>
+							</form>
+
+							<h5 class="fw-bold mb-1" th:text="${myInfo.fullName}"></h5>
+
+							<span class="badge-soft-success d-inline-block mb-3"
+								  th:text="${myInfo.role}"> 
+							</span>
+
+							<div class="text-start mt-4 border-top pt-3">
+								<p class="small text-muted mb-1">Ngày tham gia</p>
+								<div class="fw-semibold mb-3"
+									th:text="${myInfo.createdAt != null ? #temporals.format(myInfo.createdAt, 'dd/MM/yyyy') : 'N/A'}">
+								</div>
+
+								<p class="small text-muted mb-1">Email đăng nhập</p>
+								<div class="fw-semibold text-break" th:text="${myInfo.email}"></div>
+							</div>
+						</div>
+
+					</div>
+
+					<div class="col-lg-8">
+						<div class="card-box">
+
+							<ul class="nav nav-pills profile-tabs mb-4">
+								<li class="nav-item">
+									<button class="nav-link active" data-bs-toggle="pill"
+											data-bs-target="#tab-info">Thông tin chung
+									</button>
+								</li>
+								<li class="nav-item">
+									<button class="nav-link" data-bs-toggle="pill"
+											data-bs-target="#tab-password">Đổi mật khẩu
+									</button>
+								</li>
+							</ul>
+
+
+							<div class="tab-content">
+
+								<div class="tab-pane fade show active" id="tab-info">
+									<form th:action="@{/profile/update-info}" th:object="${myInfo}" method="post">
+
+										<div class="row g-3">
+											<div class="col-12">
+												<label class="form-label small fw-bold text-muted">Họ và tên</label> 
+												<input type="text" class="form-control" th:field="*{fullName}" required>
+											</div>
+
+											<div class="col-md-6">
+											    <label class="form-label small fw-bold text-muted">Số điện thoại</label> 
+											    <input type="tel" 
+											           class="form-control" 
+											           th:field="*{phone}"
+											           pattern="0[0-9]{9}"
+											           title="Số điện thoại phải bắt đầu bằng 0 và có 10 chữ số"
+											           oninput="this.value = this.value.replace(/[^0-9]/g, '')"
+											           maxlength="10"
+											           placeholder="09xxxxxxxxx">
+											</div>
+
+											<div class="col-md-6">
+												<label class="form-label small fw-bold text-muted">Ngày sinh</label> 
+												<input type="date" class="form-control" th:field="*{dob}">
+											</div>
+
+											<div class="col-12">
+												<label class="form-label small fw-bold text-muted">Địa chỉ</label>
+												<textarea class="form-control" rows="2" th:field="*{address}"></textarea>
+											</div>
+										</div>
+
+										<div class="mt-4 text-end">
+											<button type="submit" class="btn btn-custom-primary px-4">
+												<i class="fas fa-save me-2"></i> Lưu thay đổi
+											</button>
+
+										</div>
+									</form>
+								</div>
+
+								<div class="tab-pane fade" id="tab-password">
+									<form th:action="@{/profile/change-password}" method="post">
+
+										<div class="mb-3">
+											<label class="form-label small fw-bold text-muted"> Mật khẩu hiện tại </label> 
+											<input type="password" name="currentPassword" class="form-control" required>
+										</div>
+
+										<div class="mb-3">
+											<label class="form-label small fw-bold text-muted"> Mật khẩu mới </label> 
+											<input type="password" name="newPassword" class="form-control" required>
+										</div>
+
+										<div class="mb-3">
+											<label class="form-label small fw-bold text-muted"> Xác nhận mật khẩu mới </label> 
+											<input type="password" name="confirmPassword" class="form-control" required>
+										</div>
+
+										<div class="mt-4 text-end">
+											<button type="submit" class="btn btn-send px-4">
+												<i class="fas fa-key me-2"></i> Đổi mật khẩu
+											</button>
+
+										</div>
+
+									</form>
+								</div>
+
+							</div>
+						</div>
+					</div>
+
+				</div>
+			</div>
+
+			<div th:replace="~{fragments/footer}"></div>
+
+		</div>
+	</div>
+
+	<script
+		src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

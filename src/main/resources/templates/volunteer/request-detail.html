@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Chi tiết yêu cầu | Love Connection</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" th:href="@{/css/global.css}">
+</head>
+<body>
+
+	<div class="d-flex" id="wrapper">
+		<div id="sidebar-wrapper">
+			<div th:replace="~{volunteer/fragments/sidebar :: sidebar(activePage='available')}"></div>
+		</div>
+
+		<div id="page-content-wrapper">
+			<nav th:replace="~{fragments/header :: header}"></nav>
+
+			<div class="container-fluid">
+				<div class="mb-4 mt-2">
+					<a th:href="@{/volunteer/available-requests}"
+						class="text-decoration-none text-muted fw-bold"> <i
+						class="fas fa-arrow-left me-1"></i> Quay lại danh sách
+					</a>
+				</div>
+
+				<div class="row g-4">
+					<div class="col-lg-8">
+						<div class="card-box p-4 h-100">
+							<div
+								class="d-flex justify-content-between align-items-start mb-3">
+								<h3 class="fw-bold text-dark mb-0" th:text="${req.title}">Tiêu đề</h3>
+								<span class="badge bg-soft-warning text-warning px-3 py-2 rounded-pill">MỚI</span>
+							</div>
+
+							<div class="text-muted small mb-4">
+								<i class="far fa-clock me-1"></i> Đăng lúc: <span
+								   th:text="${#temporals.format(req.createdAt, 'HH:mm - dd/MM/yyyy')}"></span>
+							</div>
+
+							<h5 class="fw-bold text-dark mb-3 border-bottom pb-2">Nội dung chi tiết</h5>
+							<div class="content-text text-secondary"
+								 style="line-height: 1.8;">
+								<p th:text="${req.description}"></p>
+							</div>
+
+							<div class="mt-4 p-3 bg-light rounded border border-dashed text-center text-muted">
+								<small>*(Người dân không đính kèm hình ảnh mô tả)*</small>
+							</div>
+						</div>
+					</div>
+
+					<div class="col-lg-4">
+						<div class="card-box p-4 mb-4">
+							<h6 class="fw-bold text-uppercase text-muted small mb-3">Người cần hỗ trợ</h6>
+
+							<div class="d-flex align-items-center mb-4">
+								<div class="avatar-initial rounded-circle bg-primary text-white d-flex align-items-center justify-content-center me-3"
+									style="width: 50px; height: 50px; font-size: 1.2rem;">
+									<i class="fas fa-user"></i>
+								</div>
+								<div>
+									<h5 class="mb-0 fw-bold" th:text="${req.beneficiary.fullName}">Tên người dân</h5>
+									<small class="text-muted">Thành viên cộng đồng</small>
+								</div>
+							</div>
+
+							<ul class="list-unstyled mb-0">
+								<li class="mb-3 d-flex">
+									<i class="fas fa-map-marker-alt text-danger mt-1 me-3"></i>
+									<div>
+										<span class="fw-bold d-block text-dark">Địa chỉ:</span> 
+										<span class="text-muted" th:text="${req.beneficiary.address}">...</span>
+									</div>
+								</li>
+								<li class="mb-3 d-flex">
+									<i class="fas fa-phone text-success mt-1 me-3"></i>
+									<div>
+										<span class="fw-bold d-block text-dark">Số điện thoại:</span>
+										<span class="text-muted" th:text="${req.beneficiary.phone}">09xx...</span>
+									</div>
+								</li>
+								<li class="mb-3 d-flex">
+									<i class="fas fa-hand-holding-heart text-warning mt-1 me-3"></i>
+									<div>
+										<span class="fw-bold d-block text-dark">Hoàn cảnh:</span> 
+										<span class="text-muted" th:text="${req.beneficiary.situation}">Người già...</span>
+									</div>
+								</li>
+							</ul>
+						</div>
+
+						<div class="card-box p-4 text-center">
+							<p class="text-muted small mb-3">Hãy chắc chắn bạn có thể thực hiện công việc này trước khi nhấn nút nhận việc.</p>
+
+							<form th:if="${req.status == 'NEW'}"
+								  th:action="@{'/volunteer/accept-request/' + ${req.requestId}}"
+								  method="POST">
+								<button type="submit"
+										class="btn btn-custom-primary btn-lg w-100 shadow-sm fw-bold"
+										onclick="return confirm('Bạn có chắc chắn muốn nhận công việc này không?');">
+									<i class="fas fa-check-circle me-2"></i> NHẬN VIỆC NGAY
+								</button>
+							</form>
+
+							<div th:if="${isMyTask == true && req.status != 'DONE'}">
+								<div class="alert alert-info text-center">
+									<i class="fas fa-info-circle me-1"></i> Bạn đang thực hiện công việc này.
+								</div>
+								<a th:href="@{/volunteer/my-tasks}"
+									class="btn btn-outline-primary w-100"> <i
+									class="fas fa-arrow-left me-2"></i> Quay lại danh sách
+								</a>
+							</div>
+						</div>
+
+					</div>
+
+				</div>
+			</div>
+			<footer th:replace="~{fragments/footer :: footer}"></footer>
+		</div>
+	</div>
+
+	<script
+		src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

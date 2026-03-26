@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Quản lý Yêu cầu hỗ trợ | Love Connection</title>
+    <meta charset="UTF-8">
+
+    <!-- Bootstrap & Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+
+    <!-- Global CSS -->
+    <link rel="stylesheet" th:href="@{/css/global.css}">
+</head>
+
+<body>
+
+<div id="wrapper">
+
+    <!-- SIDEBAR -->
+    <div th:replace="~{admin/fragments/sidebar :: sidebar('requests')}"></div>
+
+    <!-- PAGE CONTENT -->
+    <div id="page-content-wrapper">
+
+        <!-- HEADER -->
+        <div th:replace="~{fragments/header}"></div>
+
+        <div class="container-fluid">
+
+            <!-- TITLE + ACTION -->
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2 class="fw-bold mb-0">Quản lý Yêu cầu hỗ trợ</h2>
+
+                <a href="/admin/requests/create"
+                   class="btn text-white shadow-sm d-flex align-items-center gap-2"
+                   style="background-color:#20B970;">
+                    <i class="fas fa-plus"></i>
+                    Tạo yêu cầu
+                </a>
+            </div>
+
+            <!-- SEARCH -->
+            <div class="card-box mb-4">
+                <form method="get" action="/admin/manage-requests" class="row g-3 align-items-center">
+                    
+                    <div class="col-md-6">
+                        <label class="form-label small text-muted fw-bold">Từ khóa</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-white border-end-0">
+                                <i class="fas fa-search text-muted"></i>
+                            </span>
+                            <input type="text"
+                                   name="keyword"
+                                   class="form-control border-start-0 ps-0"
+                                   placeholder="Tiêu đề, Người cần giúp, Operator, Volunteer..."
+                                   th:value="${keyword}">
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label small text-muted fw-bold">Trạng thái</label>
+                        <select name="status" class="form-select">
+                            <option value="">-- Tất cả trạng thái --</option>
+                            <option value="NEW" th:selected="${status == 'NEW'}">Mới tạo (Chưa xử lý)</option>
+                            <option value="ASSIGNED" th:selected="${status == 'ASSIGNED'}">Đã nhận (Đang xử lý)</option>
+                            <option value="DONE" th:selected="${status == 'DONE'}">Đã hoàn thành</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-2 d-flex gap-2 align-items-end" style="height: 72px; padding-bottom: 2px;">
+                        <button type="submit" class="btn text-white w-100 fw-bold" style="background-color:#20B970;">
+                            Lọc
+                        </button>
+
+                        <a th:if="${keyword != null or status != null}"
+                           href="/admin/manage-requests"
+                           class="btn btn-light border text-muted"
+                           title="Xóa bộ lọc">
+                            <i class="fas fa-redo"></i>
+                        </a>
+                    </div>
+                </form>
+            </div>
+
+            <!-- TABLE -->
+            <div class="card-box card-box-flex">
+
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <span class="fw-bold">Danh sách yêu cầu</span>
+                    <span class="badge bg-light text-dark border">
+                        <span th:if="${pageData != null}" th:text="${pageData.totalElements}">0</span>
+                        <span th:unless="${pageData != null}">0</span> 
+                        yêu cầu
+                    </span>
+                </div>
+
+                <div class="table-responsive table-wrapper-grow">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="table-light">
+                        <tr>
+                            <th>#</th>
+                            <th>Tiêu đề & mô tả</th>
+                            <th>Người cần giúp</th>
+                            <th>Operator</th>
+                            <th>Volunteer</th>
+                            <th width="150">Trạng thái</th>
+                            <th class="text-end" width="160">Hành động</th>
+                        </tr>
+                        </thead>
+
+                        <tbody>
+                        <tr th:if="${requests == null or requests.empty}">
+                            <td colspan="7" class="text-center py-5">
+                                <div class="d-flex flex-column align-items-center justify-content-center text-muted">
+                                    <div class="bg-light rounded-circle p-3 mb-3">
+                                        <i class="fas fa-search fa-2x opacity-50"></i>
+                                    </div>
+                                    <h6 class="fw-bold mb-1">Không tìm thấy kết quả phù hợp</h6>
+                                    <p class="small mb-0">
+                                        Không có yêu cầu nào khớp với từ khóa 
+                                        <span th:if="${keyword}" th:text="'&quot;' + ${keyword} + '&quot;'" class="fw-bold text-dark"></span>
+                                        hoặc bộ lọc hiện tại.
+                                    </p>
+                                    <a href="/admin/manage-requests" class="btn btn-sm btn-link text-decoration-none mt-2">
+                                        <i class="fas fa-sync-alt me-1"></i> Xóa bộ lọc & Tải lại
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                        
+                        <tr th:each="req, iter : ${requests}" th:unless="${requests == null or requests.empty}">
+
+                            <!-- ID -->
+                            <td class="fw-bold text-muted" th:text="'#' + ${req.requestId}"></td>
+
+                            <!-- TITLE -->
+                            <td>
+                                <a th:href="@{'/admin/request-detail/' + ${req.requestId}}"
+                                   class="fw-bold text-decoration-none"
+                                   style="color:#20B970;">
+                                    <span th:text="${req.title}"></span>
+                                </a>
+
+                                <div class="small text-muted"
+                                     th:text="${#strings.abbreviate(req.description, 60)}"></div>
+
+                                <div class="small text-muted mt-1">
+                                    <i class="far fa-clock me-1"></i>
+                                    <span th:text="${#temporals.format(req.createdAt,'dd/MM/yyyy HH:mm')}"></span>
+                                </div>
+                            </td>
+
+                            <!-- BENEFICIARY -->
+							<td>
+								<div th:if="${req.beneficiary}"
+									class="d-flex align-items-center">
+									<div class="rounded-circle d-flex align-items-center justify-content-center me-2 fw-bold"
+										style="width: 36px; height: 36px; background: #fff4e8; color: #FF7B38;">
+										<span th:text="${#strings.substring(req.beneficiary.fullName,0,1)}"></span>
+									</div>
+
+									<div>
+										<div class="fw-bold" th:text="${req.beneficiary.fullName}"></div>
+											<div class="text-muted small">
+												<i class="fas fa-phone me-1"></i> <span
+													th:text="${req.beneficiary.phone}"></span>
+										</div>
+									</div>
+								</div>
+								<span th:unless="${req.beneficiary}" class="text-muted small">N/A</span>
+							</td>
+
+							<!-- OPERATOR -->
+                            <td>
+                                <div th:if="${req.operator}" class="d-flex align-items-center">
+                                    <div class="rounded-circle d-flex align-items-center justify-content-center me-2 fw-bold"
+                                         style="width:36px;height:36px;background:#eafaf4;color:#20B970;">
+                                        <span th:text="${#strings.substring(req.operator.fullName,0,1)}"></span>
+                                    </div>
+                                    <div>
+                                        <div class="fw-bold small" th:text="${req.operator.fullName}"></div>
+                                        <div class="text-muted" style="font-size:11px;">Operator</div>
+                                    </div>
+                                </div>
+                                <span th:unless="${req.operator}" class="badge bg-light text-muted border fw-normal">Chưa có</span>
+                            </td>
+
+                            <!-- VOLUNTEER -->
+                            <td>
+                                <div th:if="${req.volunteer}" class="d-flex align-items-center">
+                                    <div class="rounded-circle d-flex align-items-center justify-content-center me-2 fw-bold"
+                                         style="width:36px;height:36px;background:#eef2ff;color:#4f46e5;">
+                                        <span th:text="${#strings.substring(req.volunteer.fullName,0,1)}"></span>
+                                    </div>
+                                    <div>
+                                        <div class="fw-bold small" th:text="${req.volunteer.fullName}"></div>
+                                        <div class="text-muted" style="font-size:11px;">Volunteer</div>
+                                    </div>
+                                </div>
+
+                                <span th:unless="${req.volunteer}"
+                                      class="badge bg-secondary bg-opacity-25 text-secondary fw-normal">
+                                    Chưa phân công
+                                </span>
+                            </td>
+
+                            <!-- STATUS -->
+                            <td>
+                                <span th:if="${req.status == 'NEW'}"
+                                      class="badge-soft-warning">
+                                    <i class="fas fa-star me-1"></i> Mới
+                                </span>
+
+                                <span th:if="${req.status == 'ASSIGNED'}"
+                                      class="badge-soft-info"><i
+									  class="fas fa-spinner fa-spin me-1"></i> Đang xử lý
+                                    </span>
+
+                                <span th:if="${req.status == 'DONE'}"
+                                      class="badge-soft-success">
+                                    <i class="fas fa-check-circle me-1"></i> Hoàn thành
+                                </span>
+                            </td>
+
+                            <!-- ACTION -->
+                            <td class="text-end">
+                                <a th:href="@{'/admin/requests/edit/' + ${req.requestId}}"
+                                   class="btn btn-outline-primary btn-sm mx-1">
+                                    <i class="fas fa-pen"></i>
+                                </a>
+
+                                <a th:href="@{'/admin/requests/delete/' + ${req.requestId}}"
+                                   class="btn btn-outline-danger btn-sm"
+                                   onclick="return confirm('Bạn có chắc chắn muốn xoá yêu cầu này?');">
+                                    <i class="fas fa-trash"></i>
+                                </a>
+                            </td>
+
+                        </tr>
+
+                        <!-- EMPTY -->
+                        <tr th:if="${requests.empty}">
+                            <td colspan="7" class="text-center py-5 text-muted">
+                                <i class="fas fa-inbox fa-3x mb-3 opacity-25"></i>
+                                <div>Chưa có yêu cầu nào.</div>
+                            </td>
+                        </tr>
+
+                        </tbody>
+                    </table>
+                </div>
+				
+				<div th:replace="~{fragments/pagination :: pagination(pageData=${pageData}, baseUrl='/admin/manage-requests')}"></div>
+            </div>
+			
+			</div>
+
+        <!-- FOOTER -->
+        <div th:replace="~{fragments/footer}"></div>
+
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

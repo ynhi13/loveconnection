@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="fragments/header :: head"></head>
+
+<body>
+<div id="wrapper">
+
+    <div th:replace="~{admin/fragments/sidebar :: sidebar('beneficiaries')}"></div>
+
+    <div id="page-content-wrapper">
+        <div th:replace="fragments/header :: header"></div>
+
+        <div class="container-fluid px-4">
+
+            <div class="d-flex justify-content-between align-items-center mb-4 mt-3">
+                <h4 class="fw-bold">Chỉnh sửa hồ sơ người cần giúp</h4>
+
+                <a th:href="@{/admin/manage-beneficiaries}" class="btn btn-outline-secondary">
+                    <i class="fas fa-arrow-left me-1"></i> Quay lại
+                </a>
+            </div>
+
+            <div class="card-box">
+
+                <h5 class="fw-bold mb-4 text-success">
+                    <i class="fas fa-user-edit me-2"></i>
+                    Thông tin người cần giúp
+                </h5>
+
+                <form th:action="@{/admin/beneficiaries/update}"
+                      th:object="${beneficiary}"
+                      method="post">
+
+                    <input type="hidden" th:field="*{id}">
+
+                    <div class="row g-4">
+
+                        <!-- LEFT -->
+                        <div class="col-md-6">
+                            <div>
+                                <label class="form-label fw-bold">Họ và tên *</label>
+                                <input type="text" th:field="*{fullName}" class="form-control" required>
+                            </div>
+
+                            <div class="mb-3">
+							    <label class="form-label fw-bold">Số điện thoại</label>
+							    <input type="tel" 
+							           th:field="*{phone}" 
+							           class="form-control"
+							           pattern="0[0-9]{9}"
+							           title="Số điện thoại phải bắt đầu bằng 0 và có 10 chữ số"
+							           oninput="this.value = this.value.replace(/[^0-9]/g, '')"
+							           maxlength="10"
+							           placeholder="09xxxxxxxxx">
+							</div>
+
+                            <div>
+                                <label class="form-label fw-bold">Ngày sinh</label>
+                                <input type="date" th:field="*{dob}" class="form-control">
+                            </div>
+
+                            <div>
+                                <label class="form-label fw-bold">Địa chỉ *</label>
+                                <textarea th:field="*{address}" class="form-control" rows="3" required></textarea>
+                            </div>
+                        </div>
+
+                        <!-- RIGHT -->
+                        <div class="col-md-6">
+                            <div>
+                                <label class="form-label fw-bold text-success">Hoàn cảnh / Ghi chú</label>
+                                <textarea th:field="*{situation}"
+                                          class="form-control bg-light"
+                                          rows="7">
+                                </textarea>
+                            </div>
+
+                            <div class="p-3 bg-light rounded border">
+                                <div class="form-check form-switch">
+                                    <input class="form-check-input"
+                                           type="checkbox"
+                                           th:field="*{status}"
+                                           id="statusSwitch">
+                                    <label class="form-check-label fw-bold" for="statusSwitch">
+                                        Trạng thái hồ sơ
+                                    </label>
+                                </div>
+                                <small class="text-muted">
+                                    Tắt nếu hồ sơ không còn cần hỗ trợ
+                                </small>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="d-flex justify-content-end gap-2 mt-4 pt-3 border-top">
+                        <a th:href="@{/admin/manage-beneficiaries}" class="btn btn-secondary">
+                            Hủy
+                        </a>
+                        <button type="submit"
+                                class="btn text-white px-4 fw-bold"
+                                style="background:#20B970">
+                            <i class="fas fa-save me-1"></i> Lưu
+                        </button>
+                    </div>
+
+                </form>
+
+            </div>
+        </div>
+
+        <div th:replace="~{fragments/footer}"></div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<script th:src="@{/js/main.js}"></script>
+
+</body>
+</html>

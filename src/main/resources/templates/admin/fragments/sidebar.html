@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+	<div th:fragment="sidebar(activePage)" id="sidebar-wrapper">
+
+		<a href="/admin/dashboard" class="text-decoration-none sidebar-brand d-flex align-items-center px-3 py-3">
+			<img th:src="@{/images/logo_final.png}" alt="Logo" class="sidebar-logo me-2"> 
+			<span class="fw-bold">Love Connection</span>
+		</a>
+		<div class="list-group list-group-flush mt-2">
+
+			<div class="sidebar-group-title">Tổng quan</div>
+
+			<a href="/admin/dashboard"
+				class="list-group-item list-group-item-action"
+				th:classappend="${activePage == 'dashboard' ? 'active' : ''}"> 
+				<i class="fas fa-chart-pie"></i> Dashboard
+			</a> 
+			
+			<div class="sidebar-group-title">Nghiệp vụ</div>
+			
+			<a href="/admin/manage-users"
+				class="list-group-item list-group-item-action"
+				th:classappend="${activePage == 'users' ? 'active' : ''}"> 
+				<i class="fas fa-users"></i> Quản lý Người dùng
+			</a> 
+			
+			<a href="/admin/manage-beneficiaries"
+				class="list-group-item list-group-item-action"
+				th:classappend="${activePage == 'beneficiaries' ? 'active' : ''}">
+				<i class="fas fa-hand-holding-heart"></i> Quản lý Người cần giúp
+			</a> 
+			
+			<a href="/admin/manage-requests"
+				class="list-group-item list-group-item-action"
+				th:classappend="${activePage == 'requests' ? 'active' : ''}"> 
+				<i class="fas fa-clipboard-list"></i> Quản lý Yêu cầu
+			</a> 
+			
+			<a href="/admin/manage-posts"
+				class="list-group-item list-group-item-action"
+				th:classappend="${activePage == 'posts' ? 'active' : ''}"> 
+				<i class="fas fa-newspaper"></i> Quản lý Bài viết
+			</a> 
+			
+			<a href="/admin/create-operator"
+				class="list-group-item list-group-item-action"
+				th:classappend="${activePage == 'create-operator' ? 'active' : ''}">
+				<i class="fas fa-user-plus"></i> Tạo Nhân viên
+			</a>
+
+			<div class="sidebar-group-title">Cộng đồng</div>
+
+			<a href="/admin/blog" class="list-group-item list-group-item-action"
+				th:classappend="${activePage == 'blog' ? 'active' : ''}"> 
+				<i class="fas fa-blog"></i> Blog Cộng đồng
+			</a>
+
+			<div class="sidebar-group-title mt-3">Hệ thống</div>
+
+			<a href="/admin/settings"
+				class="list-group-item list-group-item-action"
+				th:classappend="${activePage == 'settings' ? 'active' : ''}"> 
+				<i class="fas fa-cog"></i> Cài đặt
+			</a> 
+			
+			<a href="/logout" class="list-group-item list-group-item-action text-danger mt-1">
+				<i class="fas fa-sign-out-alt"></i> Đăng xuất
+			</a>
+		</div>
+	</div>
+</body>
+</html>

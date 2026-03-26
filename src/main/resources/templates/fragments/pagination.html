@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+	<div th:fragment="pagination(pageData, baseUrl)"
+		 th:if="${pageData != null and pageData.totalPages > 1}"
+		 class="pagination-container">
+
+		<ul class="pagination pagination-custom">
+
+			<li class="page-item" th:classappend="${pageData.first} ? 'disabled'">
+				<a class="page-link"
+				   th:href="@{${baseUrl}(page=${pageData.number}, keyword=${keyword}, status=${status}, sort=${currentSort})}"
+				   aria-label="Previous"> 
+				   <span>&laquo;</span>
+				</a>
+			</li>
+
+			<li class="page-item"
+				th:each="i : ${#numbers.sequence(1, pageData.totalPages)}"
+				th:classappend="${i == pageData.number + 1} ? 'active'">
+				<a class="page-link"
+				   th:href="@{${baseUrl}(page=${i}, keyword=${keyword}, role=${role}, status=${status}, sort=${currentSort})}"
+				   th:text="${i}">1
+				</a>
+			</li>
+
+			<li class="page-item" th:classappend="${pageData.last} ? 'disabled'">
+				<a class="page-link"
+				   th:href="@{${baseUrl}(page=${pageData.number + 2}, keyword=${keyword}, status=${status}, sort=${currentSort})}"
+				   aria-label="Next"> 
+				<span>&raquo;</span>
+				</a>
+			</li>
+		</ul>
+	</div>
+
+</body>
+</html>

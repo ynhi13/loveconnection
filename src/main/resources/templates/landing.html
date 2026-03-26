@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Love Connection - Kết nối yêu thương</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+
+    <link th:href="@{/css/landingpage.css}" rel="stylesheet">
+</head>
+<body>
+
+<div th:replace="~{fragments/header-public :: header}"></div>
+
+<section class="hero-section">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6 mb-5 mb-lg-0">
+                <span class="text-uppercase text-muted fw-bold ls-2" style="letter-spacing: 2px;">Lan tỏa yêu thương</span>
+                <h1 class="hero-title mt-3">
+                    Hạnh phúc bắt đầu <br>nơi sự sẻ chia <span style="color: var(--primary-green)">nảy mầm</span>
+                </h1>
+                <p class="lead text-muted mb-4">Chúng tôi xây dựng một thế giới nơi mọi người đều có cơ hội nhận được sự giúp đỡ kịp thời và minh bạch.</p>
+                <div class="d-flex gap-3">
+                    <a th:href="@{/join-volunteer}" class="btn btn-custom-green btn-lg shadow-sm">Tôi muốn giúp đỡ</a>
+                    <a th:href="@{/about}" class="btn btn-outline-dark btn-lg rounded-pill px-4">Tìm hiểu thêm</a>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="hero-img-container">
+                    <img src="https://images.unsplash.com/photo-1593113598332-cd288d649433?ixlib=rb-1.2.1&auto=format&fit=crop&w=1000&q=80" alt="Charity" class="hero-img">
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h6 class="text-uppercase text-muted fw-bold">Cách chúng tôi hoạt động</h6>
+            <h2 class="fw-bold">Tạo Ra Sự Thay Đổi</h2>
+        </div>
+        <div class="row">
+            <div class="col-md-3 col-sm-6">
+                <div class="feature-box">
+                    <div class="icon-circle"><i class="fas fa-globe"></i></div>
+                    <h5>Kết nối rộng khắp</h5>
+                    <p class="small text-muted">Hệ thống kết nối người cần giúp và TNV ở mọi nơi.</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-6">
+                <div class="feature-box">
+                    <div class="icon-circle"><i class="fas fa-hand-holding-heart"></i></div>
+                    <h5>Trực tiếp & Minh bạch</h5>
+                    <p class="small text-muted">TNV trao quà tận tay, không qua trung gian.</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-6">
+                <div class="feature-box">
+                    <div class="icon-circle"><i class="fas fa-bolt"></i></div>
+                    <h5>Hỗ trợ khẩn cấp</h5>
+                    <p class="small text-muted">Phản ứng nhanh với các trường hợp cấp bách.</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-6">
+                <div class="feature-box">
+                    <div class="icon-circle"><i class="fas fa-shield-alt"></i></div>
+                    <h5>An toàn tuyệt đối</h5>
+                    <p class="small text-muted">Thông tin được xác minh kỹ lưỡng bởi Operator.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-5 bg-white">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h6 class="text-uppercase text-muted fw-bold">Hệ sinh thái Love Connection</h6>
+            <h2 class="fw-bold">Ai đang đồng hành cùng bạn?</h2>
+            <p class="text-muted mt-2">Mỗi vai trò đều góp phần tạo nên sự minh bạch và hiệu quả</p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="campaign-card h-100 text-center p-4">
+                    <div class="icon-circle mb-3"><i class="fas fa-user-shield"></i></div>
+                    <h5 class="fw-bold">Admin</h5>
+                    <p class="small text-muted">Quản lý toàn bộ hệ thống, người dùng, yêu cầu hỗ trợ và đảm bảo mọi hoạt động diễn ra minh bạch – an toàn.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="campaign-card h-100 text-center p-4">
+                    <div class="icon-circle mb-3"><i class="fas fa-user-cog"></i></div>
+                    <h5 class="fw-bold">Operator</h5>
+                    <p class="small text-muted">Tiếp nhận thông tin từ người cần giúp, xác minh yêu cầu và điều phối công việc đến tình nguyện viên phù hợp.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="campaign-card h-100 text-center p-4">
+                    <div class="icon-circle mb-3"><i class="fas fa-hands-helping"></i></div>
+                    <h5 class="fw-bold">Tình nguyện viên</h5>
+                    <p class="small text-muted">Trực tiếp nhận nhiệm vụ, hỗ trợ người cần giúp và báo cáo kết quả sau khi hoàn thành công việc.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="campaigns" class="py-5 bg-light">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-end mb-5">
+            <div>
+                <h6 class="text-uppercase text-warning fw-bold" style="color: var(--accent-orange) !important;">Bạn cần giúp đỡ?</h6>
+                <h2 class="fw-bold">Các Yêu Cầu Mới Nhất</h2>
+            </div>
+            <a th:href="@{/volunteer/available-requests}" class="btn btn-outline-dark rounded-pill">Xem tất cả <i class="fas fa-arrow-right ms-2"></i></a>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="campaign-card bg-white h-100">
+                    <div class="position-relative">
+                        <img src="https://images.unsplash.com/photo-1532629345422-7515f3d16bb6?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" class="campaign-img" alt="...">
+                        <span class="campaign-badge">Khẩn cấp</span>
+                    </div>
+                    <div class="p-4">
+                        <h5 class="fw-bold mb-2">Hỗ trợ bà cụ neo đơn tại Hà Nội</h5>
+                        <p class="text-muted small mb-3">Bà Nguyễn Thị A, 80 tuổi, cần hỗ trợ lương thực và thuốc men...</p>
+                        <div class="d-flex justify-content-between small fw-bold">
+                            <span>Tiến độ</span> <span style="color: var(--primary-green)">50%</span>
+                        </div>
+                        <div class="progress">
+                            <div class="progress-bar" role="progressbar" style="width: 50%"></div>
+                        </div>
+                        <div class="d-flex justify-content-between mt-3">
+                            <div><small class="text-muted">Cần:</small><br><strong>Thực phẩm</strong></div>
+                            <div class="text-end"><small class="text-muted">Khu vực:</small><br><strong>Hà Nội</strong></div>
+                        </div>
+                        <div class="mt-4 text-center">
+                            <a th:href="@{/login}" class="btn btn-custom-orange w-100">Nhận hỗ trợ</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="campaign-card bg-white h-100">
+                    <div class="position-relative">
+                        <img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" class="campaign-img" alt="...">
+                        <span class="campaign-badge bg-secondary">Mới</span>
+                    </div>
+                    <div class="p-4">
+                        <h5 class="fw-bold mb-2">Quyên góp sách vở cho trẻ em vùng cao</h5>
+                        <p class="text-muted small mb-3">Điểm trường bản X cần hỗ trợ 50 bộ sách giáo khoa lớp 3...</p>
+                        <div class="d-flex justify-content-between small fw-bold">
+                            <span>Tiến độ</span> <span style="color: var(--primary-green)">20%</span>
+                        </div>
+                        <div class="progress">
+                            <div class="progress-bar" role="progressbar" style="width: 20%"></div>
+                        </div>
+                        <div class="d-flex justify-content-between mt-3">
+                            <div><small class="text-muted">Cần:</small><br><strong>Giáo dục</strong></div>
+                            <div class="text-end"><small class="text-muted">Khu vực:</small><br><strong>Lào Cai</strong></div>
+                        </div>
+                        <div class="mt-4 text-center">
+                            <a th:href="@{/login}" class="btn btn-custom-orange w-100">Nhận hỗ trợ</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="campaign-card bg-white h-100">
+                    <div class="position-relative">
+                        <img src="https://images.unsplash.com/photo-1542810634-71277d95dcbb?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" class="campaign-img" alt="...">
+                        <span class="campaign-badge">Y tế</span>
+                    </div>
+                    <div class="p-4">
+                        <h5 class="fw-bold mb-2">Hỗ trợ viện phí em nhỏ mổ tim</h5>
+                        <p class="text-muted small mb-3">Em B, 5 tuổi, cần hỗ trợ chi phí đi lại và phẫu thuật...</p>
+                        <div class="d-flex justify-content-between small fw-bold">
+                            <span>Tiến độ</span> <span style="color: var(--primary-green)">80%</span>
+                        </div>
+                        <div class="progress">
+                            <div class="progress-bar" role="progressbar" style="width: 80%"></div>
+                        </div>
+                        <div class="d-flex justify-content-between mt-3">
+                            <div><small class="text-muted">Cần:</small><br><strong>Tiền mặt</strong></div>
+                            <div class="text-end"><small class="text-muted">Khu vực:</small><br><strong>HCM</strong></div>
+                        </div>
+                        <div class="mt-4 text-center">
+                            <a th:href="@{/login}" class="btn btn-custom-orange w-100">Nhận hỗ trợ</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6 mb-4 mb-lg-0">
+                <h2 class="fw-bold mb-3">Minh bạch trong từng yêu cầu</h2>
+                <p class="text-muted mb-4">Love Connection không chỉ kết nối, mà còn đảm bảo mỗi yêu cầu hỗ trợ đều được xác minh và theo dõi chặt chẽ.</p>
+                <ul class="list-unstyled">
+                    <li class="mb-3"><i class="fas fa-check-circle text-success me-2"></i> Yêu cầu được Operator xác minh trước khi công khai</li>
+                    <li class="mb-3"><i class="fas fa-check-circle text-success me-2"></i> Trạng thái công việc được cập nhật theo thời gian thực</li>
+                    <li class="mb-3"><i class="fas fa-check-circle text-success me-2"></i> Tình nguyện viên phải báo cáo sau khi hoàn thành</li>
+                    <li class="mb-3"><i class="fas fa-check-circle text-success me-2"></i> Admin giám sát toàn bộ quá trình xử lý</li>
+                </ul>
+            </div>
+            <div class="col-lg-6 text-center">
+                <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d" class="img-fluid rounded-4 shadow" alt="Transparency">
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="stats-section text-center">
+    <div class="container">
+        <h2 class="mb-5 text-white">Chúng tôi đã làm được những gì?</h2>
+        <div class="row">
+            <div class="col-md-3 col-6 mb-4">
+                <div class="stat-number">1.2k</div>
+                <div class="text-white-50 text-uppercase small ls-2">Yêu cầu hoàn thành</div>
+            </div>
+            <div class="col-md-3 col-6 mb-4">
+                <div class="stat-number">450</div>
+                <div class="text-white-50 text-uppercase small ls-2">Tình nguyện viên</div>
+            </div>
+            <div class="col-md-3 col-6 mb-4">
+                <div class="stat-number">100%</div>
+                <div class="text-white-50 text-uppercase small ls-2">Minh bạch</div>
+            </div>
+            <div class="col-md-3 col-6 mb-4">
+                <div class="stat-number">24/7</div>
+                <div class="text-white-50 text-uppercase small ls-2">Hỗ trợ</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="contact-section" id="contact-form">
+    <div class="container">
+        <div class="row g-0 rounded-4 overflow-hidden shadow-lg bg-white">
+            <div class="col-lg-7 p-5">
+                <h2 class="fw-bold mb-2">Bạn đang cần được giúp đỡ?</h2>
+                <p class="text-muted mb-4">Hãy điền đầy đủ thông tin bên dưới. Hệ thống sẽ tự động tạo hồ sơ và Operator sẽ liên hệ xác minh sớm nhất.</p>
+
+                <form th:action="@{/public/request/submit}" method="post">
+                    <div class="mb-3">
+                        <label class="form-label fw-bold small text-muted">Tiêu đề mong muốn</label>
+                        <input type="text" name="title" class="form-control" placeholder="Ví dụ: Cần hỗ trợ gạo và thuốc men khẩn cấp" required>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <input type="text" name="fullName" class="form-control" placeholder="Họ và tên của bạn" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <input type="date" name="dateOfBirth" class="form-control" title="Ngày sinh" required>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <input type="text" name="phone" class="form-control" placeholder="Số điện thoại liên hệ" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <input type="text" name="address" class="form-control" placeholder="Địa chỉ hiện tại" required>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <select name="requestType" class="form-select">
+                                <option value="" disabled selected>Loại hỗ trợ cần thiết</option>
+                                <option value="Y tế">Y tế</option>
+                                <option value="Lương thực">Lương thực</option>
+                                <option value="Giáo dục">Giáo dục</option>
+                                <option value="Tài chính">Tài chính</option>
+                                <option value="Khác">Khác</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <select name="urgencyLevel" class="form-select">
+                                <option value="" disabled selected>Mức độ khẩn cấp</option>
+                                <option value="Rất Khẩn Cấp">Rất khẩn cấp (Nguy hiểm tính mạng)</option>
+                                <option value="Khẩn Cấp">Khẩn cấp (Cần ngay trong 24h)</option>
+                                <option value="Bình Thường">Bình thường</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="mb-4">
+                        <label class="form-label fw-bold small text-muted">Hoàn cảnh chi tiết</label>
+                        <textarea name="description" class="form-control" rows="4" placeholder="Hãy kể rõ hơn về hoàn cảnh khó khăn hiện tại của bạn..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-custom-orange w-100 py-2 fw-bold">GỬI YÊU CẦU NGAY</button>
+                </form>
+            </div>
+            <div class="col-lg-5 d-none d-lg-block" style="background: url('https://images.unsplash.com/photo-1559027615-cd4628902d4a?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80') center/cover no-repeat;">
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-5 bg-white">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h6 class="text-uppercase text-muted fw-bold">Thắc mắc</h6>
+            <h2 class="fw-bold">Câu hỏi thường gặp</h2>
+        </div>
+        <div class="accordion" id="faqAccordion">
+            <div class="accordion-item">
+                <h2 class="accordion-header">
+                    <button class="accordion-button" data-bs-toggle="collapse" data-bs-target="#faq1">Tôi không có tài khoản thì có gửi yêu cầu được không?</button>
+                </h2>
+                <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                    <div class="accordion-body">
+                        <strong>Hoàn toàn được.</strong> Bạn chỉ cần điền vào form bên trên. Hệ thống sẽ tự động ghi nhận thông tin và Operator sẽ gọi điện xác minh trong vòng 24h.
+                    </div>
+                </div>
+            </div>
+            <div class="accordion-item">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#faq2">Ai là người xử lý yêu cầu của tôi?</button>
+                </h2>
+                <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                    <div class="accordion-body">
+                        Yêu cầu của bạn sẽ được <strong>Operator (Quản trị viên)</strong> tiếp nhận đầu tiên để xác minh tính chân thực. Sau đó, nó sẽ được hiển thị công khai để các <strong>Tình nguyện viên</strong> nhận hỗ trợ.
+                    </div>
+                </div>
+            </div>
+            <div class="accordion-item">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#faq3">Thông tin cá nhân của tôi có được bảo mật không?</button>
+                </h2>
+                <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                    <div class="accordion-body">Chúng tôi cam kết bảo mật thông tin liên lạc (SĐT, Email) và chỉ hiển thị cho Tình nguyện viên đã được xác thực khi họ nhận nhiệm vụ giúp đỡ bạn.</div>
+                </div>
+            </div>
+            <div class="accordion-item">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#faq4">Tôi có mất phí gì khi nhận hỗ trợ không?</button>
+                </h2>
+                <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                    <div class="accordion-body">
+                        <strong>Không.</strong> Mọi hoạt động hỗ trợ từ Love Connection đều là phi lợi nhuận và hoàn toàn miễn phí. Hãy cảnh giác nếu ai đó yêu cầu bạn chuyển tiền.
+                    </div>
+                </div>
+            </div>
+            <div class="accordion-item">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#faq5">Mất bao lâu để tôi nhận được sự giúp đỡ?</button>
+                </h2>
+                <div id="faq5" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                    <div class="accordion-body">Tùy thuộc vào mức độ khẩn cấp và số lượng tình nguyện viên tại khu vực của bạn. Với các trường hợp "Rất khẩn cấp", chúng tôi nỗ lực kết nối ngay trong ngày.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div th:replace="~{fragments/footer_public :: footer}"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<nav th:fragment="header" class="navbar navbar-expand-lg bg-white sticky-top shadow-sm py-3">
+    <div class="container">
+        <a class="navbar-brand d-flex align-items-center" th:href="@{/}">
+            <img th:src="@{/images/logo_KL.png}" alt="Logo" class="me-2" style="height: 40px;">
+            <span class="fw-bold text-dark">Love Connection</span>
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto align-items-center">
+                <li class="nav-item"><a class="nav-link text-dark fw-semibold px-3" th:href="@{/}">Trang chủ</a></li>
+                <li class="nav-item"><a class="nav-link text-dark fw-semibold px-3" th:href="@{/campaigns}">Chiến dịch</a></li>
+                <li class="nav-item"><a class="nav-link text-dark fw-semibold px-3" th:href="@{/news}">Blog</a></li>
+                <li class="nav-item"><a class="nav-link text-dark fw-semibold px-3" th:href="@{/about}">Về chúng tôi</a></li>
+
+                <th:block th:if="${currentUser == null}">
+                    <li class="nav-item ms-lg-3 mt-2 mt-lg-0">
+                        <a th:href="@{/login}" class="btn btn-outline-dark rounded-pill px-4 me-2">Đăng nhập</a>
+                    </li>
+                    <li class="nav-item mt-2 mt-lg-0">
+                        <a th:href="@{/register}" class="btn btn-custom-orange rounded-pill px-4 me-2">Đăng ký ngay</a>
+                    </li>
+                </th:block>
+
+                <th:block th:if="${currentUser != null}">
+                    <li class="nav-item ms-lg-3 dropdown mt-2 mt-lg-0">
+                        <a class="nav-link dropdown-toggle d-flex align-items-center" href="#" role="button" data-bs-toggle="dropdown">
+                            <img th:src="@{'/images/avatars/' + ${currentUser.avatar}}" 
+                                 onerror="this.src='/images/default-avatar.jpg'"
+                                 class="rounded-circle me-2" style="width: 35px; height: 35px; object-fit: cover;">
+                            <span th:text="${currentUser.fullName}" class="fw-bold text-dark">User</span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end shadow border-0">
+                            <li><a class="dropdown-item" th:href="@{/profile}">Hồ sơ của tôi</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item text-danger" th:href="@{/logout}">Đăng xuất</a></li>
+                        </ul>
+                    </li>
+                </th:block>
+            </ul>
+        </div>
+    </div>
+</nav>

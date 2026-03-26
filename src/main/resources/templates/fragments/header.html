@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head th:fragment="head">
+    <meta charset="UTF-8">
+    <title>Hệ thống quản trị</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" th:href="@{/css/global.css}">
+</head>
+
+<body>
+
+    <nav th:fragment="header" class="navbar navbar-expand-lg navbar-custom sticky-top bg-white border-bottom">
+        <div class="container-fluid px-0">
+            <div class="d-none d-md-flex flex-column justify-content-center">
+                <div class="header-date-text">
+                    <i class="far fa-calendar-alt me-1"></i> 
+                    <span th:text="${#temporals.format(#temporals.createNow(), 'EEEE, dd/MM/yyyy')}">
+                        Monday, 01/01/2025 
+                    </span>
+                </div>
+                <div class="header-welcome-text">Chào mừng quay trở lại, hãy cùng nhau lan toả yêu thương ❤️</div>
+            </div>
+
+            <div class="ms-auto d-flex align-items-center gap-3">
+                <div class="dropdown">
+                    <a class="text-decoration-none" href="#" data-bs-toggle="dropdown" aria-expanded="false">
+                        <div class="btn-icon-circle">
+                            <i class="far fa-bell fa-lg"></i> 
+                            <span th:if="${unreadCount != null and unreadCount > 0}"
+                                  class="badge-notification" th:text="${unreadCount}">3</span>
+                        </div>
+                    </a>
+
+                    <ul class="dropdown-menu dropdown-menu-end shadow border-0 mt-2 p-0"
+                        style="width: 320px; max-height: 400px; overflow-y: auto;">
+
+                        <li class="p-3 border-bottom d-flex justify-content-between align-items-center bg-light">
+                            <h6 class="m-0 fw-bold text-primary">Thông báo</h6> 
+                            <a th:href="@{/admin/notifications/read-all}" class="small text-decoration-none">Đánh dấu đã đọc</a>
+                        </li>
+
+                        <th:block th:if="${headerNotifications != null and !headerNotifications.isEmpty()}">
+                            <li th:each="notif : ${headerNotifications}">
+                                <a class="dropdown-item p-3 border-bottom" th:href="@{${notif.link}}">
+                                    <div class="d-flex align-items-start">
+                                        <div class="me-3 mt-1 text-primary">
+                                            <i class="fas fa-info-circle"></i>
+                                        </div>
+                                        <div>
+                                            <p class="mb-1 fw-bold small" th:text="${notif.title}"
+                                               th:style="${!notif.read ? 'color: #000;' : 'color: #6c757d;'}">Tiêu đề</p>
+                                            <p class="mb-1 small text-muted text-wrap" th:text="${notif.message}">Nội dung...</p>
+                                            <span class="x-small text-secondary" style="font-size: 0.75rem;"
+                                                  th:text="${#temporals.format(notif.createdAt, 'dd/MM HH:mm')}">Thời gian</span>
+                                        </div>
+                                        <span th:unless="${notif.read}"
+                                              class="position-absolute top-0 end-0 mt-3 me-3 p-1 bg-danger border border-light rounded-circle"></span>
+                                    </div>
+                                </a>
+                            </li>
+                        </th:block>
+
+                        <li th:if="${headerNotifications == null or headerNotifications.isEmpty()}"
+                            class="text-center p-4 text-muted">
+                            <i class="far fa-bell-slash fa-2x mb-2 text-secondary"></i>
+                            <p class="mb-0 small">Không có thông báo mới</p>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="dropdown">
+                    <div class="user-profile-pill" data-bs-toggle="dropdown">
+                        <div class="position-relative">
+                            <img th:if="${session.currentUser.avatar == null or #strings.isEmpty(session.currentUser.avatar)}"
+                                 th:src="@{/images/default-avatar.jpg}"
+                                 class="avatar-img rounded-circle"
+                                 style="width: 40px; height: 40px; object-fit: cover;"> 
+                            <img th:unless="${session.currentUser.avatar == null or #strings.isEmpty(session.currentUser.avatar)}"
+                                 th:src="@{'/images/avatars/' + ${session.currentUser.avatar}}"
+                                 class="avatar-img rounded-circle"
+                                 style="width: 40px; height: 40px; object-fit: cover;"
+                                 onerror="this.onerror=null; this.src='/images/default-avatar.jpg';">
+                        </div>
+                        <div class="user-info-stack">
+                            <div class="user-name" th:text="${session.currentUser.fullName}">Admin User</div>
+                            <div class="user-role" th:text="${session.currentUser.role}">ADMIN</div>
+                        </div>
+                        <i class="fas fa-chevron-down text-muted ms-2" style="font-size: 0.8rem;"></i>
+                    </div>
+
+                    <ul class="dropdown-menu dropdown-menu-end shadow border-0 mt-2 p-2">
+                        <li>
+                            <a class="dropdown-item rounded-2 py-2" th:href="@{/profile}"> 
+                                <i class="far fa-user-circle me-2"></i>Tài khoản
+                            </a>
+                        </li>
+                        <li><hr class="dropdown-divider my-1"></li>
+                        <li>
+                            <a class="dropdown-item rounded-2 py-2 text-danger fw-bold" th:href="@{/logout}"> 
+                                <i class="fas fa-sign-out-alt me-2"></i>Đăng xuất
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <button class="chatbot-toggler" onclick="toggleChatbot()">
+            <i class="fas fa-comment-dots fa-lg"></i>
+            <i class="fas fa-times fa-lg d-none"></i>
+        </button>
+
+        <div class="chatbot-window">
+            <div class="chat-header">
+                <div class="d-flex align-items-center">
+                    <i class="fas fa-robot me-2"></i>
+                    <div>
+                        <h5 class="mb-0">Trợ lý ảo hệ thống</h5>
+                        <small style="font-size: 0.75rem; opacity: 0.9">Luôn sẵn sàng hỗ trợ bạn</small>
+                    </div>
+                </div>
+                <span onclick="toggleChatbot()"><i class="fas fa-times"></i></span>
+            </div>
+
+            <div class="chat-body" id="chatBox">
+                <div class="chat-message bot">
+                    <div class="bot-icon"><i class="fas fa-robot"></i></div>
+                    <div class="message-text">Xin chào! Tôi là trợ lý AI của hệ thống. Bạn cần giúp đỡ gì về quản lý tình nguyện, bài viết hay tài khoản không?</div>
+                </div>
+            </div>
+
+            <div class="chat-footer">
+                <textarea id="chatInput" placeholder="Nhập câu hỏi của bạn..." rows="1"></textarea>
+                <button id="sendBtn" onclick="handleChat()"><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+
+        <script>
+            // 1. Toggle Chatbot
+            const chatbotToggler = document.querySelector(".chatbot-toggler");
+            const body = document.querySelector("body");
+            
+            function toggleChatbot() {
+                body.classList.toggle("show-chatbot");
+                const iconChat = chatbotToggler.querySelector(".fa-comment-dots");
+                const iconClose = chatbotToggler.querySelector(".fa-times");
+                if (body.classList.contains("show-chatbot")) {
+                    iconChat.classList.add("d-none");
+                    iconClose.classList.remove("d-none");
+                    setTimeout(() => document.getElementById("chatInput").focus(), 100);
+                } else {
+                    iconChat.classList.remove("d-none");
+                    iconClose.classList.add("d-none");
+                }
+            }
+
+            // 2. Xử lý chat
+            const chatBox = document.getElementById("chatBox");
+            const chatInput = document.getElementById("chatInput");
+            
+            const createChatLi = (message, className) => {
+                const chatDiv = document.createElement("div");
+                chatDiv.classList.add("chat-message", className);
+                
+                let content = className === "bot" 
+                    ? `<div class="bot-icon"><i class="fas fa-robot"></i></div><div class="message-text">${message}</div>`
+                    : `<div class="message-text">${message}</div>`;
+                
+                chatDiv.innerHTML = content;
+                return chatDiv;
+            }
+
+            const handleChat = () => {
+                const userMessage = chatInput.value.trim();
+                if (!userMessage) return;
+
+                // Thêm tin nhắn user
+                chatBox.appendChild(createChatLi(userMessage, "user"));
+                chatBox.scrollTo(0, chatBox.scrollHeight);
+                chatInput.value = "";
+
+                // Hiển thị "Đang nhập..."
+                const loadingLi = createChatLi('<div class="typing-dots"><span></span><span></span><span></span></div>', "bot");
+                chatBox.appendChild(loadingLi);
+                chatBox.scrollTo(0, chatBox.scrollHeight);
+
+                // Gửi request xuống Server
+                fetch('/api/chatbot/ask', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ question: userMessage })
+                })
+                .then(response => response.json())
+                .then(data => {
+                    chatBox.removeChild(loadingLi);
+                    // Dùng regex thay xuống dòng \n bằng thẻ <br> để hiển thị đẹp
+                    const formattedAnswer = data.answer.replace(/\n/g, '<br>');
+                    chatBox.appendChild(createChatLi(formattedAnswer, "bot"));
+                    chatBox.scrollTo(0, chatBox.scrollHeight);
+                })
+                .catch(error => {
+                    chatBox.removeChild(loadingLi);
+                    chatBox.appendChild(createChatLi("Lỗi kết nối server.", "bot"));
+                });
+            }
+
+            chatInput.addEventListener("keydown", (e) => {
+                if(e.key === "Enter" && !e.shiftKey) {
+                    e.preventDefault();
+                    handleChat();
+                }
+            });
+        </script>
+        </nav>
+
+</body>
+</html>

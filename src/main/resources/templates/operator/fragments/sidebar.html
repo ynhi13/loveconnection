@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<div th:fragment="sidebar(activePage)" id="sidebar-wrapper">
+	
+    <div class="sidebar-brand">
+        <img th:src="@{/images/logo_final.png}" alt="Logo" class="sidebar-logo me-2">
+        <span>Love Connection</span>
+    </div>
+
+    <div class="list-group list-group-flush my-3">
+
+        <div class="sidebar-group-title">Tổng quan</div>
+
+        <a href="/operator/dashboard" 
+           class="list-group-item list-group-item-action"
+           th:classappend="${activePage == 'dashboard'} ? 'active' : ''">
+            <i class="fas fa-chart-pie"></i>Dashboard
+        </a>
+
+        <div class="sidebar-group-title">Nghiệp vụ</div>
+
+        <a href="/operator/beneficiaries" 
+           class="list-group-item list-group-item-action"
+           th:classappend="${activePage == 'beneficiaries'} ? 'active' : ''">
+            <i class="fas fa-user-injured"></i>Người cần giúp
+        </a>
+
+        <a href="/operator/requests" 
+           class="list-group-item list-group-item-action"
+           th:classappend="${activePage == 'requests'} ? 'active' : ''">
+            <i class="fas fa-clipboard-list"></i>Quản lý yêu cầu
+        </a>
+
+        <a href="/operator/create-request-flow" 
+           class="list-group-item list-group-item-action text-success fw-bold"
+           th:classappend="${activePage == 'create-request'} ? 'active' : ''">
+            <i class="fas fa-plus-circle"></i>Tạo yêu cầu mới
+        </a>
+        
+        <div class="sidebar-group-title">Cộng đồng</div>
+
+        <a href="/operator/community" 
+           class="list-group-item list-group-item-action"
+           th:classappend="${activePage == 'community'} ? 'active' : ''">
+            <i class="fas fa-users"></i>Blog Cộng đồng
+        </a>
+        
+        <div class="sidebar-group-title">Hệ thống</div>
+        <a href="/logout" class="list-group-item list-group-item-action text-danger bg-transparent border-0 px-2">
+            <i class="fas fa-sign-out-alt"></i>Đăng xuất
+        </a>
+    </div>
+
+    
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Dashboard Tình Nguyện Viên | Love Connection</title>
+<link rel="stylesheet"
+	href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+<link rel="stylesheet"
+	href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" th:href="@{/css/global.css}">
+</head>
+<body>
+
+	<div class="d-flex" id="wrapper">
+
+		<div id="sidebar-wrapper">
+			<div th:replace="~{volunteer/fragments/sidebar :: sidebar(activePage='dashboard')}"></div>
+		</div>
+
+		<div id="page-content-wrapper">
+
+			<nav th:replace="~{fragments/header :: header}"></nav>
+
+			<div class="container-fluid">
+
+				<div class="d-flex justify-content-between align-items-center mb-4 mt-2">
+					<div>
+						<h4 class="fw-bold text-dark mb-1">Tổng Quan</h4>
+						<p class="text-muted mb-0">
+							Xin chào, <span th:text="${myInfo.fullName}" class="fw-bold">Volunteer</span>!
+						</p>
+					</div>
+					<div>
+						<a th:href="@{/volunteer/available-requests}"
+							class="btn btn-custom-primary shadow-sm"> <i
+							class="fas fa-search me-2"></i>Tìm việc mới
+						</a>
+					</div>
+				</div>
+
+				<div class="row g-3 mb-4">
+
+					<div class="col-md-4">
+						<a th:href="@{/volunteer/available-requests}"
+							class="card-box h-100 d-flex align-items-center text-decoration-none hover-shadow transition-all">
+							<div class="stat-icon me-3">
+								<i class="fas fa-bullhorn"></i>
+							</div>
+							<div>
+								<h6 class="text-muted text-uppercase fw-bold small mb-1">Việc Cần Hỗ Trợ</h6>
+								<h3 class="mb-0 fw-bold text-dark" th:text="${statNew}">0</h3>
+							</div>
+						</a>
+					</div>
+
+					<div class="col-md-4">
+						<a th:href="@{/volunteer/my-tasks}"
+							class="card-box h-100 d-flex align-items-center text-decoration-none hover-shadow transition-all">
+							<div class="avatar-warning rounded-3 d-flex align-items-center justify-content-center me-3"
+								style="width: 48px; height: 48px; font-size: 1.2rem;">
+								<i class="fas fa-running"></i>
+							</div>
+							<div>
+								<h6 class="text-muted text-uppercase fw-bold small mb-1">Đang
+									Thực Hiện</h6>
+								<h3 class="mb-0 fw-bold" style="color: var(--warning-custom);"
+									th:text="${statMyActive}">0</h3>
+							</div>
+						</a>
+					</div>
+
+					<div class="col-md-4">
+						<a th:href="@{/volunteer/history}"
+							class="card-box h-100 d-flex align-items-center text-decoration-none hover-shadow transition-all">
+							<div class="avatar-primary rounded-3 d-flex align-items-center justify-content-center me-3"
+								style="width: 48px; height: 48px; font-size: 1.2rem;">
+								<i class="fas fa-medal"></i>
+							</div>
+							<div>
+								<h6 class="text-muted text-uppercase fw-bold small mb-1">Đã Hoàn Thành</h6>
+								<h3 class="mb-0 fw-bold text-primary" th:text="${statMyDone}">0</h3>
+							</div>
+						</a>
+					</div>
+				</div>
+
+				<div class="row g-4 mb-4">
+
+					<div class="col-md-4">
+						<div class="card-box h-100">
+							<h6 class="fw-bold text-dark mb-3">
+								<i class="fas fa-chart-pie me-2 text-success"></i> Tình trạng công việc
+							</h6>
+							<canvas id="taskStatusChart" height="220"></canvas>
+						</div>
+					</div>
+
+					<div class="col-md-8">
+						<div class="card-box h-100">
+							<h6 class="fw-bold text-dark mb-3">
+								<i class="fas fa-chart-column me-2 text-primary"></i> Công việc hoàn thành (7 ngày gần nhất)
+							</h6>
+							<canvas id="weeklyDoneChart" height="220"></canvas>
+						</div>
+					</div>
+
+				</div>
+
+
+				<div class="card-box">
+					<div class="d-flex justify-content-between align-items-center mb-3 border-bottom pb-3">
+						<h5 class="fw-bold text-dark mb-0">
+							<i class="fas fa-fire me-2" style="color: var(--warning-custom);"></i>Việc cần hỗ trợ ngay
+						</h5>
+						<a th:href="@{/volunteer/available-requests}"
+							class="text-decoration-none fw-bold"
+							style="color: var(--primary-color);"> Xem tất cả 
+							<i class="fas fa-arrow-right small ms-1"></i>
+						</a>
+					</div>
+
+					<div class="table-responsive">
+						<table class="table table-hover align-middle mb-0">
+							<thead class="bg-light text-muted small text-uppercase">
+								<tr>
+									<th class="ps-3 border-0">Tiêu đề</th>
+									<th class="border-0">Người dân</th>
+									<th class="border-0">Địa chỉ</th>
+									<th class="border-0">Thời gian</th>
+									<th class="text-end pe-3 border-0">Thao tác</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr th:if="${recentRequests == null || recentRequests.empty}">
+									<td colspan="5" class="text-center py-5 text-muted">
+										<i class="fas fa-clipboard-check fa-2x mb-3 d-block opacity-50"></i>
+										Hiện không có yêu cầu mới nào.
+									</td>
+								</tr>
+
+								<tr th:each="req : ${recentRequests}">
+									<td class="ps-3">
+										<div class="fw-bold" style="color: var(--primary-color);"
+											 th:text="${req.title}">Đi chợ giúp</div>
+										<div class="small text-muted">
+											ID: <span th:text="${req.requestId}"></span>
+										</div>
+									</td>
+
+									<td>
+										<div class="d-flex align-items-center">
+											<div class="avatar-initial rounded-circle me-2 bg-light text-secondary d-flex align-items-center justify-content-center"
+												style="width: 30px; height: 30px;">
+												<i class="fas fa-user"></i>
+											</div>
+											<span class="fw-semibold" th:text="${req.beneficiary.fullName}">Nguyễn Văn A</span>
+										</div>
+									</td>
+
+									<td>
+										<i class="fas fa-map-marker-alt text-danger me-1"></i>
+										<span th:text="${req.beneficiary.address}">30 Nguyễn Sinh Cung</span></td>
+
+									<td>
+										<span class="badge-soft-info"> 
+											<i class="far fa-clock me-1"></i> 
+											<span th:text="${#temporals.format(req.createdAt, 'dd/MM HH:mm')}"></span>
+										</span>
+									</td>
+
+									<td class="text-end pe-3">
+										<a th:href="@{'/volunteer/request-detail/' + ${req.requestId}}"
+											class="btn btn-sm btn-outline-success fw-semibold"> Chi tiết 
+											<i class="fas fa-chevron-right ms-1"></i>
+										</a>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+					</div>
+				</div>
+
+			</div>
+			<footer th:replace="~{fragments/footer :: footer}"></footer>
+
+		</div>
+	</div>
+
+	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+	<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+	<script th:inline="javascript">
+    /* ===== DONUT: TASK STATUS ===== */
+    new Chart(document.getElementById('taskStatusChart'), {
+        type: 'doughnut',
+        data: {
+            labels: ['Việc mới', 'Đang thực hiện', 'Hoàn thành'],
+            datasets: [{
+                data: [
+                    [[${statNew}]],
+                    [[${statMyActive}]],
+                    [[${statMyDone}]]
+                ],
+                backgroundColor: [
+                    'rgba(255,123,56,0.8)',
+                    'rgba(32,185,112,0.8)',
+                    'rgba(79,70,229,0.8)'
+                ],
+                borderWidth: 0
+            }]
+        },
+        options: {
+            cutout: '65%',
+            plugins: {
+                legend: {
+                    position: 'bottom',
+                    labels: {
+                        font: { size: 12 }
+                    }
+                }
+            }
+        }
+    });
+
+    /* ===== BAR: WEEKLY DONE ===== */
+    new Chart(document.getElementById('weeklyDoneChart'), {
+        type: 'bar',
+        data: {
+            labels: [[${weeklyLabels}]], 
+            datasets: [{
+                label: 'Số việc hoàn thành',
+                data: [[${weeklyDoneCounts}]],
+                backgroundColor: 'rgba(32,185,112,0.7)',
+                borderRadius: 6
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: { display: false }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: { stepSize: 1 }
+                }
+            }
+        }
+    });
+    </script>
+
+</body>
+</html>

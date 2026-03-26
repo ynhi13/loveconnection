@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+	<div th:fragment="sidebar(activePage)" id="sidebar-wrapper">
+
+		<div class="sidebar-brand">
+			<img th:src="@{/images/logo_final.png}" alt="Logo"
+				class="sidebar-logo me-2"> <span>Love Connection</span>
+		</div>
+
+		<div class="list-group list-group-flush mt-2">
+
+			<div class="sidebar-group-title">Tổng quan</div>
+
+			<a th:href="@{/volunteer/dashboard}"
+				class="list-group-item list-group-item-action"
+				th:classappend="${activePage == 'dashboard'} ? 'active' : ''"> <i
+				class="fas fa-chart-pie"></i> Dashboard
+			</a>
+
+			<div class="sidebar-group-title">Nghiệp vụ</div>
+
+			<a th:href="@{/volunteer/available-requests}"
+				class="list-group-item list-group-item-action"
+				th:classappend="${activePage == 'available'} ? 'active' : ''"> 
+				<i class="fas fa-list-ul"></i> Nhận việc mới
+			</a> 
+			
+			<a th:href="@{/volunteer/my-tasks}"
+				class="list-group-item list-group-item-action"
+				th:classappend="${activePage == 'my-tasks'} ? 'active' : ''"> 
+				<i class="fas fa-running"></i> Công Việc Đang Làm
+			</a> 
+			
+			<a th:href="@{/volunteer/history}"
+				class="list-group-item list-group-item-action"
+				th:classappend="${activePage == 'history'} ? 'active' : ''"> 
+				<i class="fas fa-check-double"></i> Lịch Sử Hoàn Thành
+			</a>
+
+			<div class="sidebar-group-title">Cộng đồng</div>
+
+			<a th:href="@{/volunteer/blog}"
+				class="list-group-item list-group-item-action"
+				th:classappend="${activePage == 'blog'} ? 'active' : ''"> 
+				<i class="fas fa-newspaper"></i> Blog Cộng đồng
+			</a>
+
+			<div class="sidebar-group-title">Hệ thống</div>
+
+			<a th:href="@{/logout}"
+				class="list-group-item list-group-item-action text-danger bg-transparent border-0 px-2">
+				<i class="fas fa-sign-out-alt"></i> Đăng xuất
+			</a>
+
+		</div>
+	</div>
+
+</body>
+</html>

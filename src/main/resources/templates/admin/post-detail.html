@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Chi tiết bài viết | Love Connection</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/global.css}">
+</head>
+
+<body>
+
+<div id="wrapper">
+
+    <!-- SIDEBAR -->
+    <div th:replace="~{admin/fragments/sidebar :: sidebar('posts')}"></div>
+
+    <!-- CONTENT -->
+    <div id="page-content-wrapper">
+
+        <!-- HEADER -->
+        <div th:replace="~{fragments/header}"></div>
+
+        <div class="container-fluid">
+
+            <!-- BACK -->
+            <div class="mb-3">
+                <a href="/admin/manage-posts" class="text-decoration-none text-muted fw-bold">
+                    <i class="fas fa-arrow-left me-1"></i> Quay lại danh sách
+                </a>
+            </div>
+
+            <div class="row g-4">
+
+                <!-- POST DETAIL -->
+                <div class="col-lg-7">
+
+                    <div class="card-box">
+
+                        <!-- AUTHOR -->
+                        <div class="d-flex justify-content-between align-items-start mb-4">
+                            <div class="d-flex align-items-center">
+                                <img th:src="@{'/images/avatars/' + ${post.author.avatar}}"
+                                     onerror="this.src='/images/default-avatar.jpg'"
+                                     class="rounded-circle border me-3"
+                                     style="width:48px;height:48px;object-fit:cover">
+
+                                <div>
+                                    <div class="fw-bold" th:text="${post.author.fullName}"></div>
+                                    <small class="text-muted"
+                                           th:text="${#temporals.format(post.createdAt,'dd/MM/yyyy HH:mm')}"></small>
+                                </div>
+                            </div>
+
+                            <span th:if="${post.active}" class="badge-soft-success">
+                                <i class="fas fa-check-circle me-1"></i>Hiển thị
+                            </span>
+                            <span th:unless="${post.active}" class="badge-soft-warning">
+                                <i class="fas fa-lock me-1"></i>Đã khóa
+                            </span>
+                        </div>
+
+                        <!-- CONTENT -->
+                        <div class="mb-4 text-dark" style="white-space:pre-wrap;line-height:1.7"
+                             th:text="${post.content}">
+                        </div>
+
+                        <!-- IMAGES -->
+                        <div th:if="${post.images != null and !post.images.empty}" class="mb-4">
+                            <div class="fw-bold text-muted border-bottom pb-2 mb-3">
+                                <i class="fas fa-images me-2"></i>Ảnh đính kèm (Album)
+                            </div>
+
+                            <div class="row g-3">
+                                <div class="col-6 col-md-4" th:each="img : ${post.images}">
+                                    <img th:src="@{'/uploads/posts/' + ${img.imageUrl}}"
+                                         class="w-100 rounded border bg-light"
+                                         style="height:150px; object-fit:cover; cursor:pointer;"
+                                         onclick="showImageModal(this.src)"
+                                         onerror="this.onerror=null; this.src='/images/no-image.jpg';">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div th:if="${(post.images == null or post.images.empty) and post.image != null and post.image != ''}" class="mb-4">
+                            <div class="fw-bold text-muted border-bottom pb-2 mb-3">
+                                <i class="fas fa-image me-2"></i>Ảnh đính kèm
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <img th:src="@{'/uploads/posts/' + ${post.image}}"
+                                         class="img-fluid rounded border bg-light"
+                                         style="max-height:300px; object-fit:contain; cursor:pointer;"
+                                         onclick="showImageModal(this.src)"
+                                         onerror="this.onerror=null; this.src='/images/no-image.jpg';">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div th:if="${(post.images == null or post.images.empty) and (post.image == null or post.image == '')}"
+                             class="bg-light rounded p-3 text-center text-muted fst-italic mb-4">
+                            Không có hình ảnh đính kèm.
+                        </div>
+
+                        <!-- STATS -->
+                        <div class="d-flex border-top pt-3 fw-bold text-muted">
+                            <a class="me-4 text-danger text-decoration-none"
+                               data-bs-toggle="modal" data-bs-target="#likesModal">
+                                <i class="fas fa-heart me-1"></i>
+                                <span th:text="${post.likes.size()}"></span> lượt thích
+                            </a>
+
+                            <div class="text-primary">
+                                <i class="fas fa-comment me-1"></i>
+                                <span th:text="${post.comments.size()}"></span> bình luận
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ACTION -->
+                    <div class="d-flex gap-2 mt-3">
+                        <a th:href="@{'/admin/toggle-post/' + ${post.id}}"
+                           class="btn flex-grow-1"
+                           th:classappend="${post.active ? 'btn-warning text-white' : 'btn-custom-primary'}"
+                           onclick="return confirm('Xác nhận thay đổi trạng thái?')">
+                            <i th:class="${post.active ? 'fas fa-lock me-2' : 'fas fa-lock-open me-2'}"></i>
+                            <span th:text="${post.active ? 'Khóa bài viết' : 'Mở khóa bài viết'}"></span>
+                        </a>
+
+                        <a th:href="@{'/admin/delete-post/' + ${post.id}}"
+                           class="btn btn-danger flex-grow-1"
+                           onclick="return confirm('Xóa bài viết và toàn bộ dữ liệu liên quan?')">
+                            <i class="fas fa-trash me-2"></i>Xóa bài viết
+                        </a>
+                    </div>
+
+                </div>
+
+                <!-- COMMENTS -->
+                <div class="col-lg-5">
+                    <div class="card-box p-0 overflow-hidden">
+
+                        <div class="bg-light border-bottom p-3 d-flex justify-content-between align-items-center">
+                            <span class="fw-bold">Quản lý Bình luận</span>
+                            <span class="badge bg-secondary rounded-pill"
+                                  th:text="${post.comments.size()}"></span>
+                        </div>
+
+                        <div class="table-responsive" style="max-height:600px;overflow-y:auto">
+                            <table class="table table-hover mb-0">
+                                <tbody>
+
+                                <tr th:if="${#lists.isEmpty(post.comments)}">
+                                    <td class="text-center text-muted py-4">
+                                        Chưa có bình luận.
+                                    </td>
+                                </tr>
+
+                                <tr th:each="cmt : ${post.comments}">
+                                    <td class="p-3">
+                                        <div class="d-flex align-items-start">
+                                            <img th:src="@{'/images/avatars/' + ${cmt.user.avatar}}"
+                                                 onerror="this.src='/images/default-avatar.jpg'"
+                                                 class="rounded-circle border me-2"
+                                                 style="width:36px;height:36px;object-fit:cover">
+
+                                            <div class="flex-grow-1">
+                                                <div class="d-flex justify-content-between">
+                                                    <span class="fw-bold"
+                                                          th:text="${cmt.user.fullName}"></span>
+                                                    <small class="text-muted"
+                                                           th:text="${#temporals.format(cmt.createdAt,'dd/MM HH:mm')}"></small>
+                                                </div>
+
+                                                <div class="bg-light rounded p-2 small text-secondary my-2"
+                                                     th:text="${cmt.content}">
+                                                </div>
+
+                                                <a th:href="@{'/admin/delete-comment/' + ${cmt.id}}"
+                                                   class="text-danger small fw-bold text-decoration-none"
+                                                   onclick="return confirm('Xóa bình luận vi phạm?')">
+                                                    <i class="fas fa-times me-1"></i>Xóa
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </td>
+                                </tr>
+
+                                </tbody>
+                            </table>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div th:replace="~{fragments/footer}"></div>
+    </div>
+</div>
+
+<!-- MODALS -->
+<div class="modal fade" id="likesModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header cursor-pointer">
+                <h5 class="fw-bold"><i class="fas fa-heart text-danger me-2" style= "cursor: pointer;"></i>Người đã thích</h5>
+                <button class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body p-0">
+                <ul class="list-group list-group-flush">
+                    <li th:if="${#lists.isEmpty(post.likes)}"
+                        class="list-group-item text-center text-muted py-4">
+                        Chưa có lượt thích
+                    </li>
+
+                    <li th:each="like : ${post.likes}"
+                        class="list-group-item d-flex align-items-center">
+                        <img th:src="@{'/images/avatars/' + ${like.user.avatar}}"
+                             onerror="this.src='/images/default-avatar.jpg'"
+                             class="rounded-circle border me-3"
+                             style="width:40px;height:40px;object-fit:cover">
+                        <span class="fw-bold" th:text="${like.user.fullName}"></span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="imagePreviewModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content bg-transparent border-0">
+            <div class="modal-body text-center position-relative">
+                <button class="btn-close btn-close-white position-absolute top-0 end-0 m-3"
+                        data-bs-dismiss="modal"></button>
+                <img id="previewImage" class="img-fluid rounded shadow" style="max-height:85vh">
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    function showImageModal(src) {
+        document.getElementById('previewImage').src = src;
+        new bootstrap.Modal(document.getElementById('imagePreviewModal')).show();
+    }
+</script>
+
+</body>
+</html>

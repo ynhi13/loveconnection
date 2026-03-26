@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Tạo Yêu Cầu Mới | Love Connection</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" th:href="@{/css/global.css}">
+</head>
+<body>
+
+    <div class="d-flex" id="wrapper">
+
+        <div id="sidebar-wrapper" class="bg-white border-end">
+            <div th:replace="~{operator/fragments/sidebar :: sidebar(activePage='create-request-flow')}"></div>
+        </div>
+
+        <div id="page-content-wrapper">
+            <nav th:replace="~{fragments/header :: header}"></nav>
+            
+            <div th:if="${error}" class="alert alert-danger alert-dismissible fade show shadow-sm" role="alert">
+			    <i class="fas fa-exclamation-triangle me-2"></i> <span th:text="${error}"></span>
+			    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+			</div>
+
+            <div class="container-fluid px-4 py-4">
+                
+                <div th:if="${param.created}" class="alert alert-success alert-dismissible fade show shadow-sm" role="alert">
+                    <i class="fas fa-check-circle me-2"></i> Tạo yêu cầu thành công!
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+
+                <div class="d-flex align-items-center justify-content-between mb-4">
+                    <h3 class="m-0 fw-bold" style="color: var(--primary-color);">Tiếp Nhận Yêu Cầu</h3>
+                </div>
+
+                <div class="card-box">
+                    <h5 class="fw-bold mb-4 text-dark border-bottom pb-2">
+                        <i class="fas fa-search me-2 text-muted"></i>Tra cứu người dân
+                    </h5>
+                    
+                    <form th:action="@{/operator/create-request-flow/search}" method="post" class="row g-3 align-items-end">
+                        <div class="col-md-8">
+                            <label class="form-label fw-bold text-secondary">Nhập SĐT, Tên hoặc Địa chỉ</label>
+                            <div class="input-group input-group-lg">
+                                <span class="input-group-text bg-light border-end-0"><i class="fas fa-id-card text-muted"></i></span>
+                                <input type="text" name="keyword" class="form-control border-start-0 ps-0" 
+                                       placeholder="Ví dụ: 0912345678..." 
+                                       th:value="${keyword}" required>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <button type="submit" class="btn btn-custom-primary btn-lg w-100 text-white shadow-sm">
+                                <i class="fas fa-search me-2"></i> Tìm kiếm
+                            </button>
+                        </div>
+                    </form>
+
+                    <div th:if="${beneficiaryList != null}" class="alert alert-success mt-4 d-flex align-items-center shadow-sm">
+                        <i class="fas fa-check-circle fa-lg me-3"></i>
+                        <div>Đã tìm thấy <strong><span th:text="${beneficiaryList.size()}"></span></strong> kết quả.</div>
+                    </div>
+                </div>
+
+                <div class="card-box mt-4 border-warning" th:if="${beneficiaryList != null}" style="border-left: 5px solid var(--warning-custom);">
+                    <h5 class="fw-bold mb-3 text-dark">Kết quả tìm kiếm</h5>
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead class="bg-light text-muted">
+                                <tr>
+                                    <th>Họ tên</th>
+                                    <th>SĐT</th>
+                                    <th>Địa chỉ</th>
+                                    <th>Thao tác</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr th:each="b : ${beneficiaryList}">
+                                    <td class="fw-bold" th:text="${b.fullName}"></td>
+                                    <td th:text="${b.phone}"></td>
+                                    <td th:text="${b.address}"></td>
+                                    <td>
+                                        <a th:href="@{'/operator/create-request-flow/select/' + ${b.id}}" 
+                                           class="btn btn-sm btn-outline-primary rounded-pill px-3">
+                                            Chọn người này <i class="fas fa-arrow-right ms-1"></i>
+                                        </a>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="card-box mt-4 border-danger" th:if="${showCreateForm}" style="border-left: 5px solid #dc3545;">
+                    
+                    <div class="alert alert-danger d-flex align-items-center mb-4" role="alert">
+                        <i class="fas fa-user-slash fa-2x me-3"></i>
+                        <div>
+                            <h5 class="alert-heading fw-bold mb-1">Chưa có dữ liệu!</h5>
+                            <p class="mb-0">Không tìm thấy người dân nào khớp với từ khóa. Vui lòng nhập thông tin tạo mới bên dưới.</p>
+                        </div>
+                    </div>
+
+                    <h4 class="fw-bold text-dark mb-4 border-bottom pb-2">
+                        <i class="fas fa-user-plus me-2 text-primary"></i>Tạo Hồ Sơ Mới & Gửi Yêu Cầu
+                    </h4>
+
+                    <form th:action="@{/operator/create-request-flow/save-combined}" th:object="${combinedForm}" method="post">
+                        
+                        <div class="row">
+                            <div class="col-md-6 border-end pe-md-4">
+                                <h6 class="text-uppercase text-muted fw-bold mb-3">1. Thông tin người dân</h6>
+                                
+                                <div class="mb-3">
+                                    <label class="form-label fw-bold">Họ và tên <span class="text-danger">*</span></label>
+                                    <input type="text" th:field="*{fullName}" class="form-control" required placeholder="Nguyễn Văn A">
+                                </div>
+                                
+                                <div class="mb-3">
+								    <label class="form-label fw-bold">Số điện thoại <span class="text-danger">*</span></label>
+								    
+								    <input type="tel" 
+								           th:field="*{phone}" 
+								           class="form-control" 
+								           required 
+								           pattern="0[0-9]{9}"
+								           title="Số điện thoại phải bắt đầu bằng 0 và có 10 chữ số"
+								           oninput="this.value = this.value.replace(/[^0-9]/g, '')"
+								           maxlength="10"
+								           placeholder="09xxxxxxxxx">
+								           
+								    <div th:if="${errorPhone}" class="text-danger small mt-1">
+								        <i class="fas fa-exclamation-circle"></i> <span th:text="${errorPhone}"></span>
+								    </div>
+								</div>
+
+                                <div class="mb-3">
+                                    <label class="form-label fw-bold">Địa chỉ hiện tại <span class="text-danger">*</span></label>
+                                    <input type="text" th:field="*{address}" class="form-control" required placeholder="Số nhà, đường, phường/xã...">
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label class="form-label fw-bold">Hoàn cảnh <span class="text-danger">*</span></label>
+                                    <input type="text" th:field="*{situation}" class="form-control" required placeholder="Người già/Neo đơn...">
+                                </div>
+                            </div>
+
+                            <div class="col-md-6 ps-md-4">
+                                <h6 class="text-uppercase text-muted fw-bold mb-3">2. Thông tin cần hỗ trợ</h6>
+                                
+                                <div class="mb-3">
+                                    <label class="form-label fw-bold">Tiêu đề yêu cầu <span class="text-danger">*</span></label>
+                                    <input type="text" th:field="*{title}" class="form-control bg-light" required placeholder="Ví dụ: Cần hỗ trợ gạo khẩn cấp">
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label fw-bold">Mô tả chi tiết <span class="text-danger">*</span></label>
+                                    <textarea th:field="*{description}" class="form-control bg-light" rows="5" required placeholder="Mô tả hoàn cảnh, số lượng người, mức độ gấp..."></textarea>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="d-flex justify-content-end gap-3 mt-4 pt-3 border-top">
+                            <a th:href="@{/operator/create-request-flow}" class="btn btn-light px-4">Hủy / Tìm lại</a>
+                            <button type="submit" class="btn btn-custom-primary btn-lg px-5 text-white shadow">
+                                <i class="fas fa-save me-2"></i> Lưu Hồ Sơ & Gửi Yêu Cầu
+                            </button>
+                        </div>
+
+                    </form>
+                </div>
+
+                <div class="card-box mt-4 border-success" th:if="${foundBeneficiary != null}" style="border-left: 5px solid var(--primary-color);">
+                    <div class="d-flex justify-content-between align-items-center mb-4 border-bottom pb-2">
+                        <h5 class="fw-bold mb-0 text-dark">
+                            <i class="fas fa-file-pen me-2 text-success"></i>Nhập yêu cầu cho: <span class="text-primary" th:text="${foundBeneficiary.fullName}"></span>
+                        </h5>
+                    </div>
+                    
+                     <form th:action="@{/operator/requests/save}" th:object="${request}" method="post">
+                        <input type="hidden" name="beneficiary" th:value="${foundBeneficiary.id}">
+                        
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Tiêu đề</label>
+                            <input type="text" th:field="*{title}" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Mô tả</label>
+                            <textarea th:field="*{description}" class="form-control" rows="4" required></textarea>
+                        </div>
+                        <div class="d-flex justify-content-end gap-3">
+                             <a th:href="@{/operator/create-request-flow}" class="btn btn-light">Quay lại tìm kiếm</a>
+                             <button type="submit" class="btn btn-custom-primary text-white">Gửi Yêu Cầu</button>
+                        </div>
+                     </form>
+                </div>
+
+            </div>
+            <footer th:replace="~{fragments/footer :: footer}"></footer>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Trở thành Tình nguyện viên | Love Connection</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+    
+    <link th:href="@{/css/landingpage.css}" rel="stylesheet">
+</head>
+<body>
+    <div th:replace="~{fragments/header-public :: header}"></div>
+
+    <section class="py-5 text-center text-white" style="background-color: var(--primary-green);">
+        <div class="container">
+            <h1 class="fw-bold display-5">Tham gia đội ngũ Tình nguyện viên</h1>
+            <p class="lead">Cùng nhau lan tỏa yêu thương đến cộng đồng</p>
+        </div>
+    </section>
+
+    <div class="container py-5">
+        <div class="row g-4 text-center">
+            <div class="col-md-4">
+                <div class="feature-box border border-light shadow-sm rounded-4 h-100">
+                    <div class="icon-circle mb-3"><i class="fas fa-hands-helping"></i></div>
+                    <h4>Giúp đỡ trực tiếp</h4>
+                    <p class="text-muted">Tham gia xác minh và hỗ trợ các hoàn cảnh khó khăn tại địa phương.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="feature-box border border-light shadow-sm rounded-4 h-100">
+                    <div class="icon-circle mb-3"><i class="fas fa-users"></i></div>
+                    <h4>Kết nối cộng đồng</h4>
+                    <p class="text-muted">Mở rộng mạng lưới từ thiện, kết nối nhà hảo tâm.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="feature-box border border-light shadow-sm rounded-4 h-100">
+                    <div class="icon-circle mb-3"><i class="fas fa-certificate"></i></div>
+                    <h4>Chứng nhận</h4>
+                    <p class="text-muted">Nhận giấy chứng nhận hoạt động xã hội từ tổ chức.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="text-center mt-5">
+            <a th:href="@{/register}" class="btn btn-lg btn-custom-orange rounded-pill px-5 fw-bold">Đăng ký ngay</a>
+        </div>
+    </div>
+
+    <div th:replace="~{fragments/footer_public :: footer}"></div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
